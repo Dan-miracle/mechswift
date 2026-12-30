@@ -2,7 +2,7 @@
 
 ## 0.2.0
 - Company accounts: shared vehicles, drivers and managers, spending per vehicle, repair records, 30-day trial and monthly plan.
-- Car photos: owners can use a photo of their own car, and models can show a licensed photo with its credit.
+- Real photos for most models from Wikimedia Commons, each with its credit. Owners can also use a photo of their own car.
 - Admin can see companies and record payments.
 - Health check, database backup, automatic tests and project documents.
 
