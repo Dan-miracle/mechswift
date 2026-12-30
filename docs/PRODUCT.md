@@ -12,7 +12,7 @@
 | Company | Shared vehicles, manager approval, cost per vehicle | Monthly, per vehicle |
 | Garavo admin | Checks mechanics, records company payments | |
 
-Charging companies first is a proposal awaiting the founder's decision. The price is a placeholder.
+Companies pay first; car owners and mechanics use Garavo free (decided 30 December 2026). The price is still a placeholder.
 
 ## How a repair works
 1. Choose a saved car and a problem, and answer a few questions. A photo is requested only when it helps.
