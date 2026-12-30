@@ -1,0 +1,21 @@
+# Garavo: rules for coding assistants
+
+Marketplace where car owners get offers from verified mechanics and approve a firm price before repairs. Companies pay for shared vehicles.
+
+## Commands
+- `npm install`, `npm test`, `npm run demo` (sample data in `data-demo`, accounts in README)
+
+## Layout
+- `server.js` routes and file serving. `lib/jobs.js` the job steps. `lib/orgs.js` company accounts and plans. `lib/estimate.js` causes and AI. `lib/config.js` prices, areas, problems. `lib/db.js` tables.
+- `public/app.js` all screens, plain JavaScript with no build step.
+
+## Rules that must not break
+- Say "likely causes", never a confirmed diagnosis. AI may add a safety warning but never remove one, and never sets prices.
+- No repair starts before the firm price is approved. On company vehicles only a manager approves, refuses or moves the job.
+- A mechanic sees no phone number, plate or exact location until chosen. Unverified mechanics get no requests.
+- Every job change goes through `act()` in `lib/jobs.js`, which checks who may do it.
+- Escape anything a person typed with `E()` before it goes into HTML. SQL uses `?` values only.
+- Never edit a shipped step in `STEPS` (`lib/db.js`). Add a new one at the end.
+- Use only car photos listed with author, licence and source in `public/car-photos.json`.
+- Money is a whole number in the country's main unit. Times are milliseconds in UTC.
+- Keep words short and plain. Add a test for every rule you add.

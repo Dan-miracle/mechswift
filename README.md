@@ -40,12 +40,19 @@ The `Dockerfile` works on hosts that run containers. Attach a disk at `/data` an
 
 With AI on, the car details, answers, description and photo are sent to Anthropic. Say so in your privacy policy.
 
-## Change things
+## Documents
 
-- Countries, areas, call-out fees, problems and **prices**: `lib/config.js`. The prices are placeholders, not market rates.
-- Car list: `public/cars.js`.
-- Tests: `npm test`.
+| File | What it covers |
+|---|---|
+| [docs/PRODUCT.md](docs/PRODUCT.md) | Who Garavo is for, how a repair works, the plan |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | What is done and what comes next |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the code and data fit together |
+| [docs/API.md](docs/API.md) | Every address the app calls |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Putting it online, backups, updates |
+| [docs/PHOTOS.md](docs/PHOTOS.md) | Car photos and their licences |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to make a change |
+| [SECURITY.md](SECURITY.md) | How data is protected, and known gaps |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each version |
+| [CLAUDE.md](CLAUDE.md) | Rules for AI coding assistants |
 
-## Not built yet
-
-Text-message phone checks, payments inside the app, alerts when the page is closed, real car photos and a 3D view.
+Prices, areas and fees are in `lib/config.js`. They are placeholders, not market rates.

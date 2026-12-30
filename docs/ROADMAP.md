@@ -1,0 +1,20 @@
+# Roadmap
+
+## Before the first real customer
+- [ ] Real prices from mechanics, in `lib/config.js`
+- [ ] Hosting with HTTPS and daily backups
+- [ ] Phone numbers checked by text message
+- [ ] Alerts to mechanics by SMS or WhatsApp when the page is closed
+- [ ] Privacy policy and terms
+- [ ] First launch area and about 20 verified mechanics
+
+## Next
+- [ ] Company plan paid by card or transfer (needs a payment provider account)
+- [ ] AI suggestions tested on real cases against what mechanics found
+- [ ] Service reminders by date or mileage
+- [ ] Delete account and export data
+
+## Later
+- [ ] 3D or 360° car view (needs licensed models)
+- [ ] Repair payments held until the job is done
+- [ ] More countries, parts sales, live tracking
