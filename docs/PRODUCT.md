@@ -8,7 +8,7 @@
 | Who | What they get | Pays |
 |---|---|---|
 | Car owner | Likely causes, offers, firm price, repair history | Free |
-| Mechanic | Nearby jobs they can accept, re-price or decline | Free |
+| Mechanic | A tested skill level, and nearby jobs they can accept, re-price or decline | Free |
 | Company | Shared vehicles, manager approval, cost per vehicle | Monthly, per vehicle |
 | Garavo admin | Checks mechanics, records company payments | |
 
@@ -23,6 +23,8 @@ Companies pay first; car owners and mechanics use Garavo free (decided 30 Decemb
 6. Repair, payment and rating. The real fault and price are recorded.
 
 Oil changes have a fixed price and skip step 5.
+
+Mechanics are tested and given a level before they get requests. See [MECHANICS.md](MECHANICS.md).
 
 ## What to measure
 - Requests that get an offer within 15 minutes (first target: 70%)

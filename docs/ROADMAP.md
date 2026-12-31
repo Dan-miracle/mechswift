@@ -2,7 +2,8 @@
 
 ## Before the first real customer
 - [ ] Real prices from mechanics, in `lib/config.js`
-- [ ] Hosting with HTTPS and daily backups
+- [ ] Supabase and Render accounts, then daily backups
+- [ ] A task and mark sheet for each skill test
 - [ ] Phone numbers checked by text message
 - [ ] Alerts to mechanics by SMS or WhatsApp when the page is closed
 - [ ] Privacy policy and terms
@@ -19,3 +20,7 @@
 - [ ] 3D or 360° car view (needs licensed models)
 - [ ] Repair payments held until the job is done
 - [ ] More countries, parts sales, live tracking
+
+## Done
+- [x] Postgres, ready for Supabase and Render
+- [x] Mechanic applications, skill tests and levels

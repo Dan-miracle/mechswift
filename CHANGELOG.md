@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+- The database is now Postgres, ready for Supabase, with a Render setup file. Sample data from older versions is not carried over.
+- Mechanics apply step by step with skills, levels, qualifications and certificates. The admin tests them, and a score out of 100 gives a level: Verified, Skilled or Expert.
+- Car owners see each mechanic's level, tested skills, checked qualifications and comments, and can sort by best match, nearest or top rated.
+- Requests go only to mechanics tested for that kind of problem.
+- New page for mechanics at `/mechanics`. New look: problem icons, progress steps and a wide layout on computers.
+- The product name can be changed in one place with `APP_NAME`.
+
 ## 0.3.0
 - Public website at `/`, with photo credits at `/credits`. The app moved to `/app`.
 - New garage screen: large car photo, detail tiles, a car switcher and tabs for Garage, Repairs and You.

@@ -1,0 +1,18 @@
+# Render reads this file to set up the server. See docs/DEPLOYMENT.md.
+services:
+  - type: web
+    name: garavo
+    runtime: node
+    region: frankfurt # keep the Supabase project in Frankfurt too, so the two are close
+    plan: free # sleeps after 15 quiet minutes; choose a paid plan before real customers
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: checksPass
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: NODE_VERSION, value: "22" }
+      - { key: CLIENT_IP_HEADER, value: cf-connecting-ip }
+      - { key: DATABASE_URL, sync: false }
+      - { key: ADMIN_PHONE, sync: false }
+      - { key: ADMIN_PASSWORD, sync: false }

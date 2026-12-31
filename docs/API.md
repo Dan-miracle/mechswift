@@ -20,14 +20,19 @@ All calls use JSON and the sign-in cookie. Errors look like `{"error": "message"
 | `POST /api/org/code` | owner | Make a new join code |
 | `POST /api/photos` | owner | Upload a photo |
 | `POST /api/estimates` | owner | Get likely causes and ranges |
-| `POST /api/nearby` | owner | Verified mechanics nearby |
+| `POST /api/nearby` | owner | Verified mechanics nearby, for a `problem` |
+| `POST /api/mechanic` | owner | A mechanic's profile |
 | `POST /api/jobs` | owner | Send a repair request |
 | `POST /api/act` | signed in | Take the next step on a job |
 | `POST /api/available` | mechanic | Turn "Available now" on or off |
-| `POST /api/admin/mechanic` | admin | Verify or suspend a mechanic |
+| `POST /api/join/profile`, `/skills`, `/references` | mechanic | Save a step of the application |
+| `POST /api/join/qualification`, `/qualification/remove` | mechanic | Add or remove a qualification |
+| `POST /api/join/submit` | mechanic | Send the application |
+| `POST /api/certificates` | mechanic | Upload a certificate photo or PDF |
+| `POST /api/admin/review` | admin | Save marks, verify, send back or suspend |
 | `POST /api/admin/org` | admin | Record months paid |
 | `POST /api/admin/password` | admin | Reset someone's password |
-| `GET /api/photos/:id` | people allowed to see it | A private photo |
+| `GET /api/files/:id` | people allowed to see it | A private photo or certificate |
 | `GET /api/org/repairs.csv` | company manager | Repair records |
 | `GET /api/admin/jobs.csv` | admin | All jobs |
 | `GET /healthz` | anyone | Health check |
