@@ -4,7 +4,7 @@ import { randomBytes } from 'node:crypto';
 import path from 'node:path';
 import { add, all, close, get, ref, run, tx } from './lib/db.js';
 import { bad, text, int, limit } from './lib/util.js';
-import { COUNTRIES, FUELS, GEARBOXES, problem, publicConfig, APP_NAME } from './lib/config.js';
+import { COUNTRIES, FUELS, GEARBOXES, STARTED, DRIVES, problem, publicConfig, APP_NAME } from './lib/config.js';
 import { hashPass, checkPass, normalPhone, startSession, cookie, currentUser, endSession } from './lib/auth.js';
 import { makeEstimate, aiOn } from './lib/estimate.js';
 import { member, orgState, createOrg, joinOrg, leaveOrg, setMember, newCode, carFor, checkPlan, adminOrgs, addMonths, repairs } from './lib/orgs.js';
@@ -79,10 +79,10 @@ const R = {
     limit('est' + user.id, 60, 86400_000);
     const p = problem(b.problem), car = await carFor(user.id, b.carId); if (!p) throw bad('Choose a problem.'); await checkPlan(car);
     const answers = Array.isArray(b.answers) ? b.answers : []; if (answers.length !== p.questions.length || !p.questions.every((q, i) => q[1].includes(answers[i]))) throw bad('Answer every question.');
-    const details = p.describe ? text(b.details, 'Description', 600, 5) : String(b.details || '').trim().slice(0, 600);
+    const details = p.describe ? text(b.details, 'Description', 600, 5) : String(b.details || '').trim().slice(0, 600), guess = String(b.guess || '').trim().slice(0, 200) || null, pick = (v, l) => { if (v && !l.includes(v)) throw bad('Choose one of the answers.'); return v || null; }, started = pick(b.started, STARTED), drives = pick(b.drives, DRIVES);
     const photo = b.photo ? await get("SELECT * FROM files WHERE id=? AND user_id=? AND kind='photo'", String(b.photo), user.id) : null;
-    const e = await makeEstimate({ problemId: p.id, country: user.country, car, answers, details, photo });
-    const id = await add('INSERT INTO estimates(user_id,car_id,problem,answers,details,photo,causes,ranges,stop,note,source,created) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)', user.id, car.id, p.id, JSON.stringify(answers), details || null, photo?.id ?? null, JSON.stringify(e.causes), JSON.stringify(e.ranges), e.stop, e.note, e.source, Date.now());
+    const e = await makeEstimate({ problemId: p.id, country: user.country, car, answers, details, guess, started, drives, photo });
+    const id = await add('INSERT INTO estimates(user_id,car_id,problem,answers,details,photo,causes,ranges,stop,note,source,created,guess,started,drives) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', user.id, car.id, p.id, JSON.stringify(answers), details || null, photo?.id ?? null, JSON.stringify(e.causes), JSON.stringify(e.ranges), e.stop, e.note, e.source, Date.now(), guess, started, drives);
     return { id, ...e };
   }),
   'POST /api/nearby': need('owner', ({ b, user }) => { const p = place(b, user.country); return nearby(user.country, p.lat, p.lng, problem(b.problem)?.id); }),
@@ -111,8 +111,8 @@ function need(role, fn) { return c => { if (!c.user) throw bad('Sign in first.',
 const csvCell = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replaceAll('"', '""')}"`; };
 const toCsv = L => '\ufeff' + L.map(r => r.map(csvCell).join(',')).join('\r\n');
 async function csv() {
-  const L = [['job', 'date', 'country', 'area', 'car', 'year', 'problem', 'first_suggestion', 'suggested_by', 'range_low', 'range_high', 'agreed', 'actual_fault', 'parts', 'labour', 'final', 'status', 'workshop', 'rating']];
-  for (const j of await adminJobs()) L.push([j.id, new Date(j.created).toISOString(), j.country, j.area, j.car.brand + ' ' + j.car.model, j.car.year, problem(j.problem)?.name, j.causes[0]?.[0], j.source, j.low, j.high, j.agreed, j.fault, j.parts, j.labour, j.final, j.status, j.workshop, j.rating]);
+  const L = [['job', 'date', 'country', 'area', 'car', 'year', 'problem', 'owner_guess', 'first_suggestion', 'suggested_by', 'range_low', 'range_high', 'agreed', 'actual_fault', 'parts', 'labour', 'final', 'status', 'workshop', 'rating']];
+  for (const j of await adminJobs()) L.push([j.id, new Date(j.created).toISOString(), j.country, j.area, j.car.brand + ' ' + j.car.model, j.car.year, problem(j.problem)?.name, j.guess, j.causes[0]?.[0], j.source, j.low, j.high, j.agreed, j.fault, j.parts, j.labour, j.final, j.status, j.workshop, j.rating]);
   return toCsv(L);
 }
 async function body(req) {

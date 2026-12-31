@@ -19,7 +19,7 @@ All calls use JSON and the sign-in cookie. Errors look like `{"error": "message"
 | `POST /api/org/member` | owner | Change or remove a person |
 | `POST /api/org/code` | owner | Make a new join code |
 | `POST /api/photos` | owner | Upload a photo |
-| `POST /api/estimates` | owner | Get likely causes and ranges |
+| `POST /api/estimates` | owner | Get likely causes and ranges. Optional: `guess` (what the owner thinks is wrong), `details`, `started`, `drives`, `photo` |
 | `POST /api/nearby` | owner | Verified mechanics nearby, for a `problem` |
 | `POST /api/mechanic` | owner | A mechanic's profile |
 | `POST /api/jobs` | owner | Send a repair request |

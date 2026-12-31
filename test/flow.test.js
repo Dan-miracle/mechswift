@@ -52,6 +52,13 @@ test('fixed jobs skip the quote; booking later works when mechanics are off', as
   await m1.call('available', { on: false }); const m = (await owner.call('nearby', { area: 'Yaba' })).find(x => !x.available); await ask({ mechanicId: m.id }, 409); const b = await ask({ mechanicId: m.id, whenAt: Date.now() + 86400_000 }); assert.equal((await m1.state()).invites[0].id, b.id); await owner.act(b.id, 'cancel');
 });
 test('mechanics see the car details the owner saved', async () => { await owner.call('cars/details', { id: car, year: 2012, colour: 'Silver', plate: 'ABC', fuel: 'Petrol', gearbox: 'Automatic', mileage: 148000 }); const { id } = await ask(); const c = (await m2.state()).invites[0].car; assert.deepEqual([c.fuel, c.gearbox, c.mileage], ['Petrol', 'Automatic', 148000]); await owner.act(id, 'cancel'); });
+test('the owner can say what they think is wrong, and the mechanic sees it', async () => {
+  const more = { guess: '  Worn <pads>  ', details: 'Squeals downhill', started: 'This week', drives: "No, it won't move" }, e = await est({ answers: ['Normal', 'No noise'], ...more }); assert.equal(e.stop, null);
+  const { id } = await owner.call('jobs', { estimateId: e.id, range: 1, area: 'Yaba' }), i = (await m2.state()).invites[0];
+  assert.deepEqual([i.guess, i.details, i.started, i.drives], ['Worn <pads>', 'Squeals downhill', 'This week', "No, it won't move"]); assert.match(await admin.call('admin/jobs.csv'), /Worn <pads>/); await owner.act(id, 'cancel');
+  await est({ started: 'Last year' }, 400).then(() => assert.fail('odd answer accepted'), x => assert.match(x.message, /Choose one of the answers/));
+});
+test('a car that does not feel safe always gets a warning', async () => { const calm = { answers: ['Normal', 'No noise'] }; assert.equal((await est(calm)).stop, null); assert.match((await est({ ...calm, drives: "It doesn't feel safe" })).stop, /may not be safe to drive/); });
 test('photos are private', async () => {
   const { id } = await owner.call('photos', { data: 'data:image/png;base64,iVBORw0KGgo=' }), e = await est({ photo: id }); await owner.call('files/' + id); await other.call('files/' + id, null, 404); await m2.call('files/' + id, null, 404);
   await owner.call('jobs', { estimateId: e.id, range: 0, area: 'Yaba' }); await m2.call('files/' + id); await owner.call('photos', { data: 'data:image/svg+xml;base64,AAAA' }, 400);

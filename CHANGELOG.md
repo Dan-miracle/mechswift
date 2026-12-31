@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0
+- The top bar and the menu stay in place while you scroll, on every page.
+- Every problem now asks "What do you think is wrong?". The mechanic sees the owner's idea.
+- "Request a repair" opens a page for the car, the problem, when it started, if it can be driven, more details and a photo. "It doesn't feel safe" always gives a safety warning.
+- On computers, the menu no longer covers the logo on Repairs and other pages.
+
 ## 0.7.1
 - Final logo: an M made of a spanner and a lightning bolt, in lime and black. "Verified car mechanics" sits under the name on the sign-in page and in the website footer.
 

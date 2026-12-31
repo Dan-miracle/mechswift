@@ -14,5 +14,6 @@ test('AI reorders causes and can add a warning; prices stay ours', async () => {
   assert.equal(seen.messages[0].content[0].source.data, Buffer.from('abc').toString('base64'));
 });
 test('AI cannot remove a safety warning', async () => { reply = { out: { causes: ['Worn brake pads'], note: 'Fine.', stop_driving: false } }; assert.match((await ask({ answers: ['Soft or sinks down', 'No noise'] })).stop, /Don't drive/); });
+test('AI gets the owner\'s idea, and cannot remove the unsafe-to-drive warning', async () => { reply = { out: { causes: ['Worn brake pads'], note: 'Fine.', stop_driving: false } }; const e = await ask({ guess: 'Bad caliper', drives: "It doesn't feel safe" }); assert.ok(e.stop); assert.equal(JSON.parse(seen.messages[0].content.at(-1).text).owner_guess, 'Bad caliper'); });
 test('a refused or unusable AI answer falls back to the rules', async () => { reply = { stop: 'refusal', out: {} }; const e = await ask(); assert.equal(e.source, 'rules'); assert.equal(e.causes.length, 3); });
 test.after(() => { fake.close(); fake.closeAllConnections(); });
