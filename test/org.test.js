@@ -27,6 +27,10 @@ test('a driver requests, only a manager approves the price', async () => {
   assert.equal((await boss('state')).org.spend[0].total, 40000); assert.match(await boss('org/repairs.csv'), /"Pads"/); await driver('org/repairs.csv', null, 403);
   const oil = await request(driver, 'oil', []); await act(mech, oil, 'accept'); await act(driver, oil, 'choose', { mechanicId: mid }, 403); await act(boss, oil, 'choose', { mechanicId: mid }); await act(boss, oil, 'cancel');
 });
+test('car details are checked, and only a manager edits company vehicles', async () => {
+  const d = { id: van, year: 2016, colour: 'White', plate: 'P9', fuel: 'Diesel', gearbox: 'Manual', mileage: '120500' }; await driver('cars/details', d, 403); await stranger('cars/details', d, 400); await boss('cars/details', { ...d, fuel: 'Water' }, 400); await boss('cars/details', { ...d, mileage: -4 }, 400); await boss('cars/details', d);
+  const c = (await driver('state')).cars.find(x => x.id === van); assert.deepEqual([c.year, c.fuel, c.gearbox, c.mileage], [2016, 'Diesel', 'Manual', 120500]); await boss('cars/details', { ...d, mileage: '', fuel: '' }); assert.equal((await boss('state')).cars.find(x => x.id === van).mileage, null);
+});
 test('photos of a car reach the company and invited mechanics only', async () => {
   const { id } = await boss('photos', { data: 'data:image/png;base64,iVBORw0KGgo=' }); await driver('cars/photo', { id: van, photo: id }, 403); await boss('cars/photo', { id: van2, photo: id });
   await driver('photos/' + id); await stranger('photos/' + id, null, 404); await mech('photos/' + id, null, 404);

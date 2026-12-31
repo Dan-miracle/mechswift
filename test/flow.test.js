@@ -56,6 +56,9 @@ test('photos are private', async () => {
   const { id } = await owner.call('photos', { data: 'data:image/png;base64,iVBORw0KGgo=' }), e = await est({ photo: id }); await owner.call('photos/' + id); await other.call('photos/' + id, null, 404); await m2.call('photos/' + id, null, 404);
   await owner.call('jobs', { estimateId: e.id, range: 0, area: 'Yaba' }); await m2.call('photos/' + id); await owner.call('photos', { data: 'data:image/svg+xml;base64,AAAA' }, 400);
 });
+test('the website, app and credits open, and every linked file exists', async () => {
+  for (const [p, t] of [['/', 'Know the price'], ['/app', '/app.js'], ['/credits', 'Photo credits']]) { const r = await fetch(base + p), h = await r.text(); assert.equal(r.status, 200); assert.ok(h.includes(t)); for (const [, f] of h.matchAll(/(?:src|href)="(\/[\w./-]+)(?:\?[^"]*)?"/g)) assert.equal((await fetch(base + f)).status, 200, f); }
+});
 test('bad sign-ins, other sites and odd paths are refused', async () => {
   const u = new User(); await u.call('cars', { brand: 'x' }, 401); for (let i = 0; i < 8; i++) await u.call('login', { country: 'NG', phone: '01000000101', password: 'wrong' }, 401); await u.call('login', { country: 'NG', phone: '01000000101', password: 'password-1' }, 429);
   assert.equal((await fetch(base + '/api/logout', { method: 'POST', headers: { 'Content-Type': 'application/json', origin: 'https://evil.example' }, body: '{}' })).status, 403); assert.equal((await fetch(base + '/..%2flib/db.js')).status, 404); assert.equal((await fetch(base + '/api/constructor')).status, 404);

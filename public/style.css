@@ -37,3 +37,14 @@ body:has(main.wide) header{max-width:980px}
 .car{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:var(--line)}
 .credit{font-size:12px;color:var(--mut)}.credit a{color:inherit}
 .file{position:relative;border:1px solid var(--line);background:var(--card);color:var(--blue);border-radius:10px;min-height:46px;place-content:center;text-align:center}.file input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}.file:focus-within{outline:3px solid var(--go)}
+header a{color:#fff;font-weight:600;min-height:44px;display:grid;place-items:center}
+/* garage */
+.garage{background:#1b4db3;color:#fff;border-radius:28px;padding:20px;display:grid;gap:10px}.garage h2{font-size:32px}.garage.empty{gap:18px;padding:28px 20px}
+.tag{font-weight:600;font-size:15px;opacity:.9}.pill{border:0;background:#0d2352;color:#fff;border-radius:24px;min-height:44px;padding:0 18px;font-weight:700;cursor:pointer}
+.frame{display:grid;gap:8px;margin-top:4px}.frame .car{border-radius:20px;aspect-ratio:16/9.5}.frame>svg{background:#eaf0fc;border-radius:20px;padding:14px;width:100%}.garage .credit{color:#dbe5fb}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{display:grid;justify-items:start;gap:2px;text-align:left;border:1px solid var(--line);background:none;border-radius:22px;padding:16px;cursor:pointer;min-height:120px;align-content:space-between}
+.tile:hover:enabled{border-color:var(--blue)}.tile:disabled{cursor:default}.tile svg{width:26px;color:var(--blue)}.tile span{color:var(--mut);font-size:14px}.tile b{font-size:20px;line-height:1.2}.tile .none{color:var(--blue)}
+.carrow{justify-content:flex-start}.thumb{flex:0 0 112px}.thumb .car,.thumb svg{border-radius:8px;width:112px;display:block}
+nav{position:sticky;bottom:0;width:100%;max-width:560px;margin:0 auto;background:var(--card);padding:8px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:6px;border-top:1px solid var(--line)}#nav{position:sticky;bottom:0;z-index:5}
+nav button{flex:1;min-height:56px;border:0;background:none;border-radius:28px;color:var(--mut);font-weight:600;font-size:14px;cursor:pointer;display:grid;place-items:center;align-content:center;gap:1px}nav svg{width:24px}nav .on{background:#1b4db3;color:#fff}
+#nav:not(:empty){margin-top:0}body:has(nav) main{margin-bottom:0;border-radius:22px 22px 0 0}

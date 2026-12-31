@@ -11,6 +11,7 @@ All calls use JSON and the sign-in cookie. Errors look like `{"error": "message"
 | `GET /api/state` | anyone | Everything the signed-in person can see |
 | `POST /api/cars` | owner | Add a car |
 | `POST /api/cars/remove` | owner | Remove a car |
+| `POST /api/cars/details` | owner | Change year, colour, plate, VIN, fuel, gearbox, mileage |
 | `POST /api/cars/photo` | owner | Set the owner's photo of a car |
 | `POST /api/org` | owner | Start a company account |
 | `POST /api/org/join` | owner | Join with a code |

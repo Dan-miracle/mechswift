@@ -7,7 +7,8 @@ Marketplace where car owners get offers from verified mechanics and approve a fi
 
 ## Layout
 - `server.js` routes and file serving. `lib/jobs.js` the job steps. `lib/orgs.js` company accounts and plans. `lib/estimate.js` causes and AI. `lib/config.js` prices, areas, problems. `lib/db.js` tables.
-- `public/app.js` all screens, plain JavaScript with no build step.
+- `public/app.js` all app screens at `/app`. `public/site.html`, `site.css`, `site.js` the public website at `/`. Plain JavaScript, no build step.
+- Website pictures in `public/site/` are screenshots of the app with sample data. Retake them when those screens change.
 
 ## Rules that must not break
 - Say "likely causes", never a confirmed diagnosis. AI may add a safety warning but never remove one, and never sets prices.

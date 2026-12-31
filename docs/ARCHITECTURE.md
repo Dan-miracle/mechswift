@@ -1,6 +1,6 @@
 # Architecture
 
-One Node.js process serves the web app and its API, with a SQLite database and photo files in `DATA_DIR`. There is no build step. The only package is the Anthropic SDK, used when a key is set.
+One Node.js process serves the website (`/`), the app (`/app`) and the API (`/api`), with a SQLite database and photo files in `DATA_DIR`. There is no build step. The only package is the Anthropic SDK, used when a key is set.
 
     phone browser -> server.js -> lib/* -> garavo.db + photos/
                                    \-> Claude API (optional)

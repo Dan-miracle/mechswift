@@ -4,14 +4,15 @@ import { randomBytes } from 'node:crypto';
 import path from 'node:path';
 import { all, get, run, tx, DATA_DIR } from './lib/db.js';
 import { bad, text, int, limit } from './lib/util.js';
-import { COUNTRIES, PROBLEMS, SKILLS, problem, publicConfig, APP_NAME } from './lib/config.js';
+import { COUNTRIES, PROBLEMS, SKILLS, FUELS, GEARBOXES, problem, publicConfig, APP_NAME } from './lib/config.js';
 import { hashPass, checkPass, normalPhone, startSession, cookie, currentUser, endSession } from './lib/auth.js';
 import { makeEstimate, aiOn } from './lib/estimate.js';
 import { member, orgState, createOrg, joinOrg, leaveOrg, setMember, newCode, carFor, checkPlan, adminOrgs, addMonths, repairs } from './lib/orgs.js';
 import { act, createJob, sweep, nearby, ownerJobs, mechInvites, mechJobs, adminJobs, canSeePhoto } from './lib/jobs.js';
 
 const PROD = process.env.NODE_ENV === 'production', PUB = path.join(import.meta.dirname, 'public');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
+const PAGES = { '/': 'site.html', '/app': 'index.html', '/credits': 'credits.html' };
+const TYPES = { '.webp': 'image/webp', '.txt': 'text/plain', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
 const HEAD = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'X-Frame-Options': 'DENY',
   'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" };
 const ip = req => (process.env.TRUST_PROXY === '1' && req.headers['x-forwarded-for']?.split(',').at(-1).trim()) || req.socket.remoteAddress;
@@ -45,7 +46,7 @@ const R = {
   'GET /api/state': ({ user }) => {
     if (!user) return { me: null }; sweep();
     const me = { now: Date.now(), id: user.id, role: user.role, name: user.name, phone: user.phone, country: user.country };
-    if (user.role === 'owner') return { me, cars: all('SELECT id,brand,model,type,year,colour,plate,vin,photo,org_id IS NOT NULL company FROM cars WHERE removed=0 AND ((org_id IS NULL AND user_id=?) OR org_id=?) ORDER BY id', user.id, member(user.id)?.org_id ?? 0), jobs: ownerJobs(user.id), org: orgState(user.id) };
+    if (user.role === 'owner') return { me, cars: all('SELECT id,brand,model,type,year,colour,plate,vin,fuel,gearbox,mileage,photo,org_id IS NOT NULL company FROM cars WHERE removed=0 AND ((org_id IS NULL AND user_id=?) OR org_id=?) ORDER BY id', user.id, member(user.id)?.org_id ?? 0), jobs: ownerJobs(user.id), org: orgState(user.id) };
     if (user.role === 'mechanic') { const m = get('SELECT * FROM mechanics WHERE user_id=?', user.id); return { me, mech: { ...m, skills: JSON.parse(m.skills), available: !!m.available }, invites: m.status === 'verified' ? mechInvites(user.id) : [], jobs: mechJobs(user.id) }; }
     return { me, mechanics: all('SELECT u.id,u.name,u.phone,u.country,u.created,m.* FROM mechanics m JOIN users u ON u.id=m.user_id ORDER BY u.id DESC').map(m => ({ ...m, skills: JSON.parse(m.skills) })), jobs: adminJobs().slice(0, 100), owners: get("SELECT COUNT(*) n FROM users WHERE role='owner'").n, orgs: adminOrgs() };
   },
@@ -54,6 +55,11 @@ const R = {
     const m = member(user.id), org = b.company ? m?.org_id : null; if (b.company && m?.role !== 'manager') throw bad('Only a manager can add company vehicles.', 403);
     if (get('SELECT COUNT(*) n FROM cars WHERE removed=0 AND (CASE WHEN ?1 IS NULL THEN org_id IS NULL AND user_id=?2 ELSE org_id=?1 END)', org, user.id).n >= (org ? 1000 : 50)) throw bad('Your garage is full.');
     return { id: Number(run('INSERT INTO cars(org_id,user_id,brand,model,type,year,colour,plate,vin) VALUES(?,?,?,?,?,?,?,?,?)', org, user.id, text(b.brand, 'Make', 40), text(b.model, 'Model', 40), b.type, int(b.year, 'Year', 1950, new Date().getFullYear() + 1), text(b.colour, 'Colour', 20), String(b.plate || '').trim().slice(0, 12), String(b.vin || '').trim().slice(0, 17)).lastInsertRowid) };
+  }),
+  'POST /api/cars/details': need('owner', ({ b, user }) => {
+    const c = carFor(user.id, b.id, true), one = (v, list, label) => { if (!v) return null; if (!list.includes(v)) throw bad(`${label} is not valid.`); return v; };
+    run('UPDATE cars SET year=?,colour=?,plate=?,vin=?,fuel=?,gearbox=?,mileage=? WHERE id=?', int(b.year, 'Year', 1950, new Date().getFullYear() + 1), text(b.colour, 'Colour', 20), String(b.plate || '').trim().slice(0, 12), String(b.vin || '').trim().slice(0, 17),
+      one(b.fuel, FUELS, 'Fuel'), one(b.gearbox, GEARBOXES, 'Gearbox'), b.mileage === '' || b.mileage == null ? null : int(b.mileage, 'Mileage', 0, 3_000_000), c.id); return {};
   }),
   'POST /api/cars/remove': need('owner', ({ b, user }) => { run('UPDATE cars SET removed=1 WHERE id=?', carFor(user.id, b.id, true).id); return {}; }),
   'POST /api/cars/photo': need('owner', ({ b, user }) => { const c = carFor(user.id, b.id, true), p = b.photo ? get('SELECT id FROM photos WHERE id=? AND user_id=?', String(b.photo), user.id) : null; if (b.photo && !p) throw bad('Add the photo again.'); run('UPDATE cars SET photo=? WHERE id=?', p?.id ?? null, c.id); return {}; }),
@@ -124,8 +130,8 @@ export const server = http.createServer(async (req, res) => {
     }
     if (req.method !== 'GET') throw bad('Not found.', 404);
     if (url === '/healthz') { get('SELECT 1'); return send(200, { ok: true }); }
-    const f = path.join(PUB, url === '/' ? 'index.html' : path.normalize(url)); if (!f.startsWith(PUB + path.sep) || !TYPES[path.extname(f)]) throw bad('Not found.', 404);
-    const file = await readFile(f).catch(() => { throw bad('Not found.', 404); }); res.setHeader('Cache-Control', f.endsWith('.jpg') ? 'public, max-age=604800' : 'no-cache'); send(200, file, TYPES[path.extname(f)]);
+    const f = path.join(PUB, PAGES[url] || path.normalize(url)); if (!f.startsWith(PUB + path.sep) || !TYPES[path.extname(f)]) throw bad('Not found.', 404);
+    const file = await readFile(f).catch(() => { throw bad('Not found.', 404); }); res.setHeader('Cache-Control', /\.(jpg|webp)$/.test(f) ? 'public, max-age=604800' : 'no-cache'); send(200, file, TYPES[path.extname(f)]);
   } catch (e) { if (!e.public) console.error(e); if (!res.headersSent) send(e.public ? e.status : 500, { error: e.public ? e.message : 'Something went wrong. Try again.' }); }
 });
 if (process.env.ADMIN_PHONE && process.env.ADMIN_PASSWORD && !get("SELECT 1 FROM users WHERE role='admin'")) {

@@ -8,7 +8,7 @@ Car owners describe a problem, get offers from verified mechanics nearby, and ap
 
 1. Install Node.js 22.13 or newer from https://nodejs.org.
 2. Windows: double-click `start-demo.bat`. Mac: open Terminal in this folder and run `sh start-demo.command`.
-3. Go to http://localhost:3000 and sign in with a sample account. The password for all of them is `garavo-demo`.
+3. The website opens at http://localhost:3000. Go to http://localhost:3000/app?signin and sign in with a sample account. The password for all of them is `garavo-demo`.
 
 | Account | Phone number |
 |---|---|

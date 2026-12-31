@@ -1,1 +1,1 @@
-{"name":"Garavo","short_name":"Garavo","start_url":"/","display":"standalone","background_color":"#1b4db3","theme_color":"#1b4db3","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{"name":"Garavo","short_name":"Garavo","start_url":"/app","scope":"/","display":"standalone","background_color":"#1b4db3","theme_color":"#1b4db3","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
