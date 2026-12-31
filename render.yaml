@@ -1,7 +1,7 @@
 # Render reads this file to set up the server. See docs/DEPLOYMENT.md.
 services:
   - type: web
-    name: garavo
+    name: mechswift
     runtime: node
     region: frankfurt # keep the Supabase project in Frankfurt too, so the two are close
     plan: free # sleeps after 15 quiet minutes; choose a paid plan before real customers

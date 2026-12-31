@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0
+- Garavo is now called MechSwift. The sample password is now `mechswift-demo`.
+
 ## 0.4.0
 - The database is now Postgres, ready for Supabase, with a Render setup file. Sample data from older versions is not carried over.
 - Mechanics apply step by step with skills, levels, qualifications and certificates. The admin tests them, and a score out of 100 gives a level: Verified, Skilled or Expert.

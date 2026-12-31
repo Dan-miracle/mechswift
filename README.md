@@ -1,6 +1,6 @@
-# Garavo
+# MechSwift
 
-Garavo is a SaaS that bridges the gap between car owners and competent mechanics close to them, for fast repairs and services.
+MechSwift is a SaaS that bridges the gap between car owners and competent mechanics close to them, for fast repairs and services.
 
 Car owners describe a problem, get offers from verified mechanics nearby, and approve a firm price before any repair starts.
 
@@ -8,7 +8,7 @@ Car owners describe a problem, get offers from verified mechanics nearby, and ap
 
 1. Install Node.js 22.13 or newer from https://nodejs.org.
 2. Windows: double-click `start-demo.bat`. Mac: open Terminal in this folder and run `sh start-demo.command`.
-3. The website opens at http://localhost:3000. Go to http://localhost:3000/app?signin and sign in with a sample account. The password for all of them is `garavo-demo`.
+3. The website opens at http://localhost:3000. Go to http://localhost:3000/app?signin and sign in with a sample account. The password for all of them is `mechswift-demo`.
 
 | Account | Phone number |
 |---|---|
@@ -23,7 +23,7 @@ Sample data is kept in `data-demo`. Delete that folder to start again.
 
 ## Run it for real
 
-Garavo runs on Render with a Supabase database. Follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+MechSwift runs on Render with a Supabase database. Follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 Settings are environment variables:
 
@@ -31,7 +31,7 @@ Settings are environment variables:
 |---|---|
 | `NODE_ENV=production` | Secure cookies. Use it on any public server, which must have HTTPS. |
 | `DATABASE_URL` | The Supabase address. Needed in production. |
-| `APP_NAME` | The product name shown in the app and on the website. The default is Garavo. Screenshots in `public/site/` still show the old name until retaken. The logo files in `public/brand/` hold no name. |
+| `APP_NAME` | The product name shown in the app and on the website. The default is MechSwift. Screenshots in `public/site/` still show the old name until retaken. The logo files `public/brand/logo-wide-*.svg` hold the name too. |
 | `ADMIN_PHONE`, `ADMIN_PASSWORD` | Creates the first admin when the app starts, if there is none. |
 | `ANTHROPIC_API_KEY` | Turns on AI suggestions. Without it the app uses fixed question rules. |
 | `AI_MODEL` | Optional. The default is `claude-opus-5-6`, which needs 30-day data retention at Anthropic. |
@@ -44,7 +44,7 @@ With AI on, the car details, answers, description and photo are sent to Anthropi
 
 | File | What it covers |
 |---|---|
-| [docs/PRODUCT.md](docs/PRODUCT.md) | Who Garavo is for, how a repair works, the plan |
+| [docs/PRODUCT.md](docs/PRODUCT.md) | Who MechSwift is for, how a repair works, the plan |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | What is done and what comes next |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the code and data fit together |
 | [docs/API.md](docs/API.md) | Every address the app calls |

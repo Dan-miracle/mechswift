@@ -10,9 +10,9 @@
 | Car owner | Likely causes, offers, firm price, repair history | Free |
 | Mechanic | A tested skill level, and nearby jobs they can accept, re-price or decline | Free |
 | Company | Shared vehicles, manager approval, cost per vehicle | Monthly, per vehicle |
-| Garavo admin | Checks mechanics, records company payments | |
+| MechSwift admin | Checks mechanics, records company payments | |
 
-Companies pay first; car owners and mechanics use Garavo free (decided 30 December 2026). The price is still a placeholder.
+Companies pay first; car owners and mechanics use MechSwift free (decided 30 December 2026). The price is still a placeholder.
 
 ## How a repair works
 1. Choose a saved car and a problem, and answer a few questions. A photo is requested only when it helps.

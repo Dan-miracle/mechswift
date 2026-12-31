@@ -128,8 +128,8 @@ export const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://x').pathname, route = Object.hasOwn(R, `${req.method} ${url}`) && R[`${req.method} ${url}`];
     if (url.startsWith('/api/')) {
       res.setHeader('Cache-Control', 'no-store'); const user = await currentUser(req);
-      if (req.method === 'GET' && url === '/api/admin/jobs.csv') { if (user?.role !== 'admin') throw bad('Not allowed.', 403); res.setHeader('Content-Disposition', 'attachment; filename="garavo-jobs.csv"'); return send(200, await csv(), 'text/csv'); }
-      if (req.method === 'GET' && url === '/api/org/repairs.csv') { if (!user) throw bad('Sign in first.', 401); res.setHeader('Content-Disposition', 'attachment; filename="garavo-repairs.csv"'); return send(200, toCsv(await repairs(user.id)), 'text/csv'); }
+      if (req.method === 'GET' && url === '/api/admin/jobs.csv') { if (user?.role !== 'admin') throw bad('Not allowed.', 403); res.setHeader('Content-Disposition', 'attachment; filename="mechswift-jobs.csv"'); return send(200, await csv(), 'text/csv'); }
+      if (req.method === 'GET' && url === '/api/org/repairs.csv') { if (!user) throw bad('Sign in first.', 401); res.setHeader('Content-Disposition', 'attachment; filename="mechswift-repairs.csv"'); return send(200, toCsv(await repairs(user.id)), 'text/csv'); }
       if (req.method === 'GET' && url.startsWith('/api/files/')) {
         const id = url.slice(11), f = user && await get('SELECT id,user_id,kind,mime FROM files WHERE id=?', id); if (!f || !await canSeeFile(user, f)) throw bad('Not found.', 404);
         if (f.mime === 'application/pdf') res.setHeader('Content-Disposition', 'attachment; filename="certificate.pdf"'); return send(200, Buffer.from((await get('SELECT data FROM files WHERE id=?', id)).data), f.mime);
@@ -140,7 +140,7 @@ export const server = http.createServer(async (req, res) => {
     if (req.method !== 'GET') throw bad('Not found.', 404);
     if (url === '/healthz') { await get('SELECT 1'); return send(200, { ok: true }); }
     const f = path.join(PUB, PAGES[url] || path.normalize(url)); if (!f.startsWith(PUB + path.sep) || !TYPES[path.extname(f)]) throw bad('Not found.', 404);
-    let file = await readFile(f).catch(() => { throw bad('Not found.', 404); }); if (APP_NAME !== 'Garavo' && /\.(html|webmanifest)$/.test(f)) file = file.toString().replaceAll('Garavo', APP_NAME); res.setHeader('Cache-Control', /\.(jpg|webp|png)$/.test(f) ? 'public, max-age=604800' : 'no-cache'); send(200, file, TYPES[path.extname(f)]);
+    let file = await readFile(f).catch(() => { throw bad('Not found.', 404); }); if (APP_NAME !== 'MechSwift' && /\.(html|webmanifest)$/.test(f)) file = file.toString().replaceAll('MechSwift', APP_NAME); res.setHeader('Cache-Control', /\.(jpg|webp|png)$/.test(f) ? 'public, max-age=604800' : 'no-cache'); send(200, file, TYPES[path.extname(f)]);
   } catch (e) { if (e.code === '23505') e = bad('That already exists.', 409); if (!e.public) console.error(e); if (!res.headersSent) send(e.public ? e.status : 500, { error: e.public ? e.message : 'Something went wrong. Try again.' }); }
 });
 if (process.env.ADMIN_PHONE && process.env.ADMIN_PASSWORD && !await get("SELECT 1 FROM users WHERE role='admin'")) {

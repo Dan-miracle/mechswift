@@ -1,4 +1,4 @@
-# Garavo: rules for coding assistants
+# MechSwift: rules for coding assistants
 
 Marketplace where car owners get offers from verified mechanics and approve a firm price before repairs. Companies pay for shared vehicles.
 

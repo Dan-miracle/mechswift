@@ -2,7 +2,7 @@
 // and records its author, licence and source in public/car-photos.json. Run it again after adding models.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { CARS } from '../public/cars.js';
-const OUT = 'public/photos/cars', LIST = 'public/car-photos.json', UA = 'garavo-photo-script/1.0';
+const OUT = 'public/photos/cars', LIST = 'public/car-photos.json', UA = 'mechswift-photo-script/1.0';
 const TITLE = { 'Toyota Land Cruiser': 'Toyota Land Cruiser (J200)', 'Toyota Corolla': 'Toyota Corolla (E140)', 'Honda Odyssey': 'Honda Odyssey (North America)', 'Ford Fusion': 'Ford Fusion (Americas)', 'Ford Escape': 'Ford Escape', 'Mercedes-Benz GLK': 'Mercedes-Benz GLK-Class', 'Mercedes-Benz ML': 'Mercedes-Benz M-Class', 'Mazda Mazda3': 'Mazda3', 'Mazda Mazda6': 'Mazda6', 'Lexus ES 350': 'Lexus ES', 'Lexus RX 350': 'Lexus RX', 'Lexus GX 460': 'Lexus GX', 'Land Rover Discovery': 'Land Rover Discovery', 'Land Rover Range Rover': 'Range Rover', 'Kia Cerato': 'Kia Forte', 'Hyundai i10': 'Hyundai i10', 'Suzuki Alto': 'Suzuki Alto', 'Mitsubishi L200': 'Mitsubishi Triton', 'Mitsubishi Pajero': 'Mitsubishi Pajero', 'Volvo XC90': 'Volvo XC90' };
 // only licences that allow commercial use; no "non-commercial" or "no derivatives"
 const OK = /^(CC0|Public domain|CC BY(-SA)? \d(\.\d)?( [a-z]{2})?)$/i;
