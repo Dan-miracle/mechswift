@@ -6,18 +6,29 @@ Vercel is not used: it runs short functions, while MechSwift is one server that 
 
 ## 1. Supabase (the database)
 1. Create an account and a project at https://supabase.com. Region: Central EU (Frankfurt). Use a database password made of letters and numbers only, and save it in a password manager.
-2. Open the project, press **Connect** and choose **Session pooler**. Copy the address and put your password in place of the placeholder. This is `DATABASE_URL`. Treat it like a password: never put it in a file, a chat or GitHub.
+2. Open the project, press **Connect** at the top and choose **Session pooler**. Copy the address and put your password in place of `[YOUR-PASSWORD]` or a similar placeholder, brackets included. The address should contain `pooler.supabase.com:5432`; the direct connection does not work from Render without a paid add-on. This is `DATABASE_URL`. Treat it like a password: never put it in a file, a chat or GitHub.
 
 There is no SQL to run. MechSwift makes its tables when it first starts.
 
 ## 2. Render (the server)
 1. Create an account at https://render.com with GitHub, and give it access to this repository.
-2. Choose **New > Blueprint** and pick this repository. Render reads `render.yaml`.
-3. Fill in `DATABASE_URL`, `ADMIN_PHONE` (for example 08012345678) and `ADMIN_PASSWORD` (a long one).
+2. Choose **New > Blueprint**, then **Connect** next to this repository. Give it a name and keep the branch `main`. Render reads `render.yaml`.
+3. Fill in `DATABASE_URL`, `ADMIN_PHONE` (for example 08012345678) and `ADMIN_PASSWORD` (a long one). Then press **Deploy Blueprint**.
 4. When it is live, open the address Render gives you, sign in as admin and change the password with "Reset a password". Then delete `ADMIN_PASSWORD` from the settings.
 
 ## 3. Your own domain
-In Render open the service, then **Settings > Custom Domains**, add the domain and copy the DNS records it shows to the company where you bought it. Render adds HTTPS.
+1. In Render open the service, then **Settings > Custom Domains > Add Custom Domain**. Add `mechswift.com`. Render adds `www` by itself and sends it to the main address.
+2. Where you bought the domain, open its DNS records. Delete the ready-made parking records for the main address and `www`, and any `AAAA` records. Leave the others.
+3. Add these two records, using the address Render gave your service:
+
+| Type | Host | Answer |
+|---|---|---|
+| ALIAS | empty (the main address) | `your-service.onrender.com` |
+| CNAME | `www` | `your-service.onrender.com` |
+
+If ALIAS is not offered, use an A record to `216.24.57.1`. If Render shows other values, use Render's.
+
+4. Press **Verify** in Render. If it fails, wait a while and try again. Render adds HTTPS.
 
 ## Before real customers
 | | Free | Paid |
