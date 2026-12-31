@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.1
+- New logo: the car and bolt in a navy badge with cut corners, and racing letters with a bolt for the S.
+
 ## 0.6.0
 - New colours in the app and website: midnight navy and amber.
 - Light and dark modes. The button at the top switches between them, and "You" or "My profile" also offers Automatic, which follows the phone or computer.
