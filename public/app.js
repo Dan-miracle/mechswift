@@ -184,7 +184,7 @@ const admin = {
 
 function draw() {
   const f = document.activeElement, id = f?.id, at = (() => { try { return [f.selectionStart, f.selectionEnd]; } catch { return []; } })(), app = $('app');
-  $('top').innerHTML = `<h1><img src="/brand/logo-wide-on-dark.svg" alt="MechSwift" width="176" height="32"></h1>${S.me ? (S.me.role === 'owner' ? '' : '<button data-a="logout">Sign out</button>') : '<a href="/">About</a>'}`; $('nav').innerHTML = nav();
+  $('top').innerHTML = `<h1><img src="/brand/logo-wide-on-dark.svg" alt="MechSwift" width="160" height="32"></h1>${S.me ? (S.me.role === 'owner' ? '' : '<button data-a="logout">Sign out</button>') : '<a href="/">About</a>'}`; $('nav').innerHTML = nav();
   const set = S.me ? { owner, mechanic: mech, admin }[S.me.role] : auth; if (!Object.hasOwn(set, U.scr)) U.scr = S.me ? 'home' : 'join';
   const slide = $('slides')?.scrollLeft, chips = app.querySelector('.chips')?.scrollLeft;
   app.className = S.me?.role === 'admin' ? 'wide' : ''; app.innerHTML = set[U.scr](); app.dataset.scr = U.scr;

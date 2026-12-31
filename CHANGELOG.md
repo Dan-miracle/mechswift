@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.1
+- New logo: a car seen from the front with a lightning bolt, in the headers, app icons and browser tab.
+
 ## 0.5.0
 - Garavo is now called MechSwift. The sample password is now `mechswift-demo`.
 
