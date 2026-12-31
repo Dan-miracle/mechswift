@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0
+- New colours in the app and website: midnight navy and amber.
+- Light and dark modes. The button at the top switches between them, and "You" or "My profile" also offers Automatic, which follows the phone or computer.
+- New logo: a realistic car with a lightning bolt behind it.
+
 ## 0.5.1
 - New logo: a car seen from the front with a lightning bolt, in the headers, app icons and browser tab.
 

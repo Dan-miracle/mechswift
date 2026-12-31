@@ -7,7 +7,7 @@ Marketplace where car owners get offers from verified mechanics and approve a fi
 
 ## Layout
 - `server.js` routes and file serving. `lib/jobs.js` the job steps. `lib/orgs.js` company accounts and plans. `lib/estimate.js` causes and AI. `lib/config.js` prices, areas, problems. `lib/db.js` tables and the Postgres connection. `lib/mechanics.js` applications, tests and levels (see `docs/MECHANICS.md`).
-- `public/app.js` all app screens at `/app`. `public/site.html`, `site.css`, `site.js` the public website at `/`, with `mechanics.html`. Plain JavaScript, no build step.
+- `public/app.js` all app screens at `/app`. `public/site.html`, `site.css`, `site.js` the public website at `/`, with `mechanics.html`. Plain JavaScript, no build step. `public/theme.js` handles light and dark mode.
 - Website pictures in `public/site/` are screenshots of the app with sample data. Retake them when those screens change.
 
 ## Rules that must not break
@@ -21,4 +21,5 @@ Marketplace where car owners get offers from verified mechanics and approve a fi
 - The database is Postgres. Every table keeps row level security on, with no rules.
 - Certificates open only for their mechanic and admins. Never store ID numbers.
 - Money is a whole number in the country's main unit. Times are milliseconds in UTC.
+- Colours are variables with a light and a dark value, at the top of `style.css` and `site.css`. Check both modes. Amber on white is only for button fills with dark text.
 - Keep words short and plain. Add a test for every rule you add.

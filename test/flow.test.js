@@ -59,6 +59,10 @@ test('photos are private', async () => {
 test('the website, app and credits open, and every linked file exists', async () => {
   for (const [p, t] of [['/', 'Know the price'], ['/app', '/app.js'], ['/mechanics', 'Join as a mechanic'], ['/credits', 'Photo credits']]) { const r = await fetch(base + p), h = await r.text(); assert.equal(r.status, 200); assert.ok(h.includes(t)); for (const [, f] of h.matchAll(/(?:src|href)="(\/[\w./-]+)(?:\?[^"]*)?"/g)) assert.equal((await fetch(base + f)).status, 200, f); }
 });
+test('every page can be light or dark, and colours come from the shared list', async () => {
+  for (const p of ['/', '/app', '/mechanics', '/credits']) assert.match(await (await fetch(base + p)).text(), /<head>.*<script src="\/theme\.js"><\/script>.*stylesheet/s, p);
+  for (const f of ['/style.css', '/site.css']) { const css = await (await fetch(base + f)).text(); assert.match(css, /\[data-theme=dark\]\{color-scheme:dark\}/); for (const [, v] of css.matchAll(/var\((--[\w-]+)/g)) assert.ok(css.includes(v + ':') || v === '--n', f + ' ' + v); }
+});
 test('bad sign-ins, other sites and odd paths are refused', async () => {
   const u = new User(); await u.call('cars', { brand: 'x' }, 401); for (let i = 0; i < 8; i++) await u.call('login', { country: 'NG', phone: '01000000101', password: 'wrong' }, 401); await u.call('login', { country: 'NG', phone: '01000000101', password: 'password-1' }, 429);
   assert.equal((await fetch(base + '/api/logout', { method: 'POST', headers: { 'Content-Type': 'application/json', origin: 'https://evil.example' }, body: '{}' })).status, 403); assert.equal((await fetch(base + '/..%2flib/db.js')).status, 404); assert.equal((await fetch(base + '/api/constructor')).status, 404);
