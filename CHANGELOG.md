@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.0
+- New colours in the app and website: lime and black with a little lilac, in light and dark modes. They replace navy and amber.
+
 ## 0.6.1
 - New logo: the car and bolt in a navy badge with cut corners, and racing letters with a bolt for the S.
 

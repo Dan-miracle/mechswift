@@ -6,7 +6,7 @@
   let mode = read();
   const show = () => {
     const dark = mode === 'dark' || (mode === 'auto' && system.matches); root.dataset.mode = mode; root.dataset.theme = dark ? 'dark' : 'light';
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#070d1f' : '#0b1530');
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#10110f');
     document.querySelectorAll('[data-theme-set]').forEach(b => { const on = b.dataset.themeSet === mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   };
   const set = v => { mode = v; try { v === 'auto' ? localStorage.removeItem('theme') : localStorage.setItem('theme', v); } catch {} show(); };

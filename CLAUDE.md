@@ -21,5 +21,5 @@ Marketplace where car owners get offers from verified mechanics and approve a fi
 - The database is Postgres. Every table keeps row level security on, with no rules.
 - Certificates open only for their mechanic and admins. Never store ID numbers.
 - Money is a whole number in the country's main unit. Times are milliseconds in UTC.
-- Colours are variables with a light and a dark value, at the top of `style.css` and `site.css`. Check both modes. Amber on white is only for button fills with dark text.
+- Colours are variables with a light and a dark value, at the top of `style.css` and `site.css`. Check both modes. Lime on white is too faint for text, icons or lines. Text on lime is always dark.
 - Keep words short and plain. Add a test for every rule you add.
