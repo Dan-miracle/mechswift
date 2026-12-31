@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.1
+- Final logo: an M made of a spanner and a lightning bolt, in lime and black. "Verified car mechanics" sits under the name on the sign-in page and in the website footer.
+
 ## 0.7.0
 - New colours in the app and website: lime and black with a little lilac, in light and dark modes. They replace navy and amber.
 

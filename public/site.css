@@ -38,3 +38,4 @@ header :focus-visible,.mech :focus-visible,footer :focus-visible{outline-color:#
 header .b,.mech .b{background:var(--lime);color:var(--onlime)}header .b:hover,.mech .b:hover{background:#e2ff94}
 .hero .b{background:var(--onlime);color:var(--lime)}.hero .b:hover{background:#36431f}.hero .b.line{background:none;color:var(--onlime);box-shadow:inset 0 0 0 2px var(--onlime)}.hero .b.line:hover{background:#20281518}
 ol li:nth-child(even)::before{color:var(--lilac)}[data-theme=dark] header{border-bottom:1px solid var(--line)}
+.mark.tall{height:64px}
