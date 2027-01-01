@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0
+- People can sign up and sign in from any country, with its own phone number rules and currency. The last country chosen is remembered.
+- Nigeria, Ghana and Kenya keep the price guide. Elsewhere the app says there is none yet, and mechanics send their own price.
+
 ## 0.8.1
 - The database password has its own setting, `DATABASE_PASSWORD`, so the Supabase address can be pasted as it is. A refused password is explained in plain words in the log.
 

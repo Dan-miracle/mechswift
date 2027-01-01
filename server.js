@@ -20,9 +20,9 @@ const IP = process.env.CLIENT_IP_HEADER?.toLowerCase(); // the header your host 
 const ip = req => (IP && req.headers[IP]) || (process.env.TRUST_PROXY === '1' && req.headers['x-forwarded-for']?.split(',').at(-1).trim()) || req.socket.remoteAddress;
 
 function place(b, cc) {
-  const a = COUNTRIES[cc].areas.find(x => x[0] === b.area);
-  if (b.lat != null && b.lng != null) { const lat = Number(b.lat), lng = Number(b.lng); if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180)) throw bad('Location is not valid.'); return { area: a ? `Near ${a[0]}` : 'Current location', lat, lng }; }
-  if (!a) throw bad('Choose your area.'); return { area: a[0], lat: a[1], lng: a[2] };
+  const { areas } = COUNTRIES[cc], a = areas.find(x => x[0] === b.area), town = areas.length ? null : text(b.area, 'Town or city', 60);
+  if (b.lat != null && b.lng != null) { const lat = Number(b.lat), lng = Number(b.lng); if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180)) throw bad('Location is not valid.'); return { area: town || (a ? `Near ${a[0]}` : 'Current location'), lat, lng }; }
+  if (town) throw bad('Share your location, so we can find mechanics near you.'); if (!a) throw bad('Choose your area.'); return { area: a[0], lat: a[1], lng: a[2] };
 }
 const KINDS = { photo: /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/, certificate: /^data:(image\/(?:jpeg|png|webp)|application\/pdf);base64,([A-Za-z0-9+/=]+)$/ };
 async function saveFile(user, data, kind) {
@@ -35,7 +35,7 @@ const R = {
   'GET /api/config': () => ({ ...publicConfig(), ai: aiOn() }),
   'POST /api/register': async ({ b, req, res }) => {
     limit('reg' + ip(req), 20, 3600_000);
-    if (!COUNTRIES[b.country]) throw bad('Choose your country.');
+    if (!Object.hasOwn(COUNTRIES, b.country)) throw bad('Choose your country.');
     const role = b.role === 'mechanic' ? 'mechanic' : 'owner', name = text(b.name, 'Your name'), phone = normalPhone(b.phone, b.country), pass = await hashPass(text(b.password, 'Password', 200, 8));
     if (await get('SELECT 1 FROM users WHERE phone=?', phone)) throw bad('That phone number already has an account. Sign in instead.', 409);
     const id = await tx(async () => { const i = await add('INSERT INTO users(role,name,phone,pass,country,created) VALUES(?,?,?,?,?,?)', role, name, phone, pass, b.country, Date.now()); if (role === 'mechanic') await run('INSERT INTO mechanics(user_id) VALUES(?)', i); return i; });
@@ -89,7 +89,7 @@ const R = {
   'POST /api/jobs': need('owner', async ({ b, user }) => {
     limit('job' + user.id, 40, 86400_000);
     const e = await get('SELECT * FROM estimates WHERE id=? AND user_id=?', ref(b.estimateId), user.id); if (!e) throw bad('Start again from the problem list.'); await checkPlan(await carFor(user.id, e.car_id));
-    const range = JSON.parse(e.ranges)[Number(b.range)]; if (!range) throw bad('Choose a price range.');
+    const ranges = JSON.parse(e.ranges), range = ranges[ranges.length === 1 ? 0 : Number(b.range)]; if (!range) throw bad('Choose a price range.');
     let whenAt = null; if (b.whenAt) { whenAt = int(b.whenAt, 'Date and time', Date.now() + 1800_000, Date.now() + 60 * 86400_000); }
     return { id: await createJob(user, e, { ...place(b, user.country), whenAt, range, mechanicId: b.mechanicId ? int(b.mechanicId, 'Mechanic', 1, 1e12) : null, fee: COUNTRIES[user.country].fee, fixed: !!problem(e.problem).fixed }) };
   }),
