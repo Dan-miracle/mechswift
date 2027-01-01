@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.1
+- "Join as a mechanic" opens a clear page when you are already signed in as a car owner or admin, not the garage. Admins and car owners can reach it from their own pages.
+
 ## 0.10.0
 - Every country has its towns and areas: about 170,000 places. People type to find theirs, or share their exact location.
 - Mechanics are matched by real distance: within 25 km first, then up to 60 km when nobody close is free.
