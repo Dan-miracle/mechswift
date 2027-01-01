@@ -57,4 +57,4 @@ With AI on, the car details, answers, description and photo are sent to Anthropi
 | [CHANGELOG.md](CHANGELOG.md) | What changed in each version |
 | [CLAUDE.md](CLAUDE.md) | Rules for AI coding assistants |
 
-Prices, areas and fees are in `lib/config.js`. They are placeholders, not market rates.
+Prices, areas and fees are in `lib/config.js`. They are early estimates, not market rates: see [docs/PRICES.md](docs/PRICES.md). `npm run world` updates towns and exchange rates.

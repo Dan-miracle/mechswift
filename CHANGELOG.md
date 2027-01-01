@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0
+- Every country has its towns and areas: about 170,000 places. People type to find theirs, or share their exact location.
+- Mechanics are matched by real distance: within 25 km first, then up to 60 km when nobody close is free.
+- Early price estimates in the local currency for 232 countries and territories. See docs/PRICES.md.
+
 ## 0.9.0
 - People can sign up and sign in from any country, with its own phone number rules and currency. The last country chosen is remembered.
 - Nigeria, Ghana and Kenya keep the price guide. Elsewhere the app says there is none yet, and mechanics send their own price.

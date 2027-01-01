@@ -5,6 +5,7 @@ import path from 'node:path';
 import { add, all, close, get, ref, run, tx } from './lib/db.js';
 import { bad, text, int, limit } from './lib/util.js';
 import { COUNTRIES, FUELS, GEARBOXES, STARTED, DRIVES, problem, publicConfig, APP_NAME } from './lib/config.js';
+import { findPlace, nearestPlace, searchPlaces } from './lib/places.js';
 import { hashPass, checkPass, normalPhone, startSession, cookie, currentUser, endSession } from './lib/auth.js';
 import { makeEstimate, aiOn } from './lib/estimate.js';
 import { member, orgState, createOrg, joinOrg, leaveOrg, setMember, newCode, carFor, checkPlan, adminOrgs, addMonths, repairs } from './lib/orgs.js';
@@ -20,9 +21,9 @@ const IP = process.env.CLIENT_IP_HEADER?.toLowerCase(); // the header your host 
 const ip = req => (IP && req.headers[IP]) || (process.env.TRUST_PROXY === '1' && req.headers['x-forwarded-for']?.split(',').at(-1).trim()) || req.socket.remoteAddress;
 
 function place(b, cc) {
-  const { areas } = COUNTRIES[cc], a = areas.find(x => x[0] === b.area), town = areas.length ? null : text(b.area, 'Town or city', 60);
-  if (b.lat != null && b.lng != null) { const lat = Number(b.lat), lng = Number(b.lng); if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180)) throw bad('Location is not valid.'); return { area: town || (a ? `Near ${a[0]}` : 'Current location'), lat, lng }; }
-  if (town) throw bad('Share your location, so we can find mechanics near you.'); if (!a) throw bad('Choose your area.'); return { area: a[0], lat: a[1], lng: a[2] };
+  const a = findPlace(cc, b.area);
+  if (b.lat != null && b.lng != null) { const lat = Number(b.lat), lng = Number(b.lng); if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180)) throw bad('Location is not valid.'); const n = nearestPlace(cc, lat, lng); return { area: n ? `Near ${n.label}` : 'Current location', lat, lng }; }
+  if (!a) throw bad('Choose your area from the list, or use your exact location.'); return { area: a.label, lat: a.lat, lng: a.lng };
 }
 const KINDS = { photo: /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/, certificate: /^data:(image\/(?:jpeg|png|webp)|application\/pdf);base64,([A-Za-z0-9+/=]+)$/ };
 async function saveFile(user, data, kind) {
@@ -85,6 +86,7 @@ const R = {
     const id = await add('INSERT INTO estimates(user_id,car_id,problem,answers,details,photo,causes,ranges,stop,note,source,created,guess,started,drives) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', user.id, car.id, p.id, JSON.stringify(answers), details || null, photo?.id ?? null, JSON.stringify(e.causes), JSON.stringify(e.ranges), e.stop, e.note, e.source, Date.now(), guess, started, drives);
     return { id, ...e };
   }),
+  'POST /api/areas': need('any', ({ b, user }) => searchPlaces(user.country, b.q)),
   'POST /api/nearby': need('owner', ({ b, user }) => { const p = place(b, user.country); return nearby(user.country, p.lat, p.lng, problem(b.problem)?.id); }),
   'POST /api/jobs': need('owner', async ({ b, user }) => {
     limit('job' + user.id, 40, 86400_000);

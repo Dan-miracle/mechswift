@@ -1,6 +1,6 @@
 {
   "name": "mechswift",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
   "type": "module",
   "description": "Car owners find verified mechanics nearby and approve a firm price before any repair starts.",
@@ -12,6 +12,7 @@
     "demo": "node scripts/demo.js",
     "make-admin": "node scripts/make-admin.js",
     "test": "node --test test/*.test.js",
+    "world": "node scripts/world-data.js",
     "photos": "node scripts/fetch-car-photos.js"
   },
   "dependencies": {

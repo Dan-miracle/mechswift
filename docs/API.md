@@ -4,7 +4,8 @@ All calls use JSON and the sign-in cookie. Errors look like `{"error": "message"
 
 | Call | Who | What |
 |---|---|---|
-| `GET /api/config` | anyone | App settings, areas, problems |
+| `GET /api/config` | anyone | App settings, countries, problems |
+| `POST /api/areas` | signed in | Towns and areas in the person's country that match `q`, at most 8 |
 | `POST /api/register` | anyone | Create an owner or mechanic account |
 | `POST /api/login` | anyone | Sign in |
 | `POST /api/logout` | anyone | Sign out |
