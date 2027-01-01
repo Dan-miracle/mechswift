@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.1
+- The database password has its own setting, `DATABASE_PASSWORD`, so the Supabase address can be pasted as it is. A refused password is explained in plain words in the log.
+
 ## 0.8.0
 - The top bar and the menu stay in place while you scroll, on every page.
 - Every problem now asks "What do you think is wrong?". The mechanic sees the owner's idea.

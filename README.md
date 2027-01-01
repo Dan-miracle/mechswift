@@ -31,6 +31,7 @@ Settings are environment variables:
 |---|---|
 | `NODE_ENV=production` | Secure cookies. Use it on any public server, which must have HTTPS. |
 | `DATABASE_URL` | The Supabase address. Needed in production. |
+| `DATABASE_PASSWORD` | The database password. It replaces the one in the address. |
 | `APP_NAME` | The product name shown in the app and on the website. The default is MechSwift. Screenshots in `public/site/` still show the old name until retaken. The logo files `public/brand/logo-wide-*.svg` hold the name too. |
 | `ADMIN_PHONE`, `ADMIN_PASSWORD` | Creates the first admin when the app starts, if there is none. |
 | `ANTHROPIC_API_KEY` | Turns on AI suggestions. Without it the app uses fixed question rules. |

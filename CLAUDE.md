@@ -6,7 +6,7 @@ Marketplace where car owners get offers from verified mechanics and approve a fi
 - `npm install`, `npm test`, `npm run demo` (sample data in `data-demo`, accounts in README)
 
 ## Layout
-- `server.js` routes and file serving. `lib/jobs.js` the job steps. `lib/orgs.js` company accounts and plans. `lib/estimate.js` causes and AI. `lib/config.js` prices, areas, problems. `lib/db.js` tables and the Postgres connection. `lib/mechanics.js` applications, tests and levels (see `docs/MECHANICS.md`).
+- `server.js` routes and file serving. `lib/jobs.js` the job steps. `lib/orgs.js` company accounts and plans. `lib/estimate.js` causes and AI. `lib/config.js` prices, areas, problems. `lib/db.js` tables and the Postgres connection, with `lib/dblink.js` for its address and password. `lib/mechanics.js` applications, tests and levels (see `docs/MECHANICS.md`).
 - `public/app.js` all app screens at `/app`. `public/site.html`, `site.css`, `site.js` the public website at `/`, with `mechanics.html`. Plain JavaScript, no build step. `public/theme.js` handles light and dark mode.
 - Website pictures in `public/site/` are screenshots of the app with sample data. Retake them when those screens change.
 

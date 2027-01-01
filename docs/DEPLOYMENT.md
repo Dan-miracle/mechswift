@@ -5,15 +5,16 @@ Supabase keeps the data. Render runs the app. Both can start free.
 Vercel is not used: it runs short functions, while MechSwift is one server that stays on, checks waiting requests every few seconds and counts sign-in tries in memory. Its free plan is also for personal or non-commercial use only.
 
 ## 1. Supabase (the database)
-1. Create an account and a project at https://supabase.com. Region: Central EU (Frankfurt). Use a database password made of letters and numbers only, and save it in a password manager.
-2. Open the project, press **Connect** at the top and choose **Session pooler**. Copy the address and put your password in place of `[YOUR-PASSWORD]` or a similar placeholder, brackets included. The address should contain `pooler.supabase.com:5432`; the direct connection does not work from Render without a paid add-on. This is `DATABASE_URL`. Treat it like a password: never put it in a file, a chat or GitHub.
+1. Create an account and a project at https://supabase.com. Region: Central EU (Frankfurt). Choose a long database password and save it in a password manager.
+2. Open the project, press **Connect** at the top, then **Direct > Session pooler**. Copy the address. This is `DATABASE_URL`. Leave `[YOUR-PASSWORD]` in it as it is. It should contain `pooler.supabase.com:5432`; the direct connection does not work from Render without a paid add-on.
+3. Your database password is `DATABASE_PASSWORD`. Never put it in a file, a chat or GitHub.
 
 There is no SQL to run. MechSwift makes its tables when it first starts.
 
 ## 2. Render (the server)
 1. Create an account at https://render.com with GitHub, and give it access to this repository.
 2. Choose **New > Blueprint**, then **Connect** next to this repository. Give it a name and keep the branch `main`. Render reads `render.yaml`.
-3. Fill in `DATABASE_URL`, `ADMIN_PHONE` (for example 08012345678) and `ADMIN_PASSWORD` (a long one). Then press **Deploy Blueprint**.
+3. Fill in `DATABASE_URL`, `DATABASE_PASSWORD`, `ADMIN_PHONE` (for example 08012345678) and `ADMIN_PASSWORD` (a long one). Then press **Deploy Blueprint**.
 4. When it is live, open the address Render gives you, sign in as admin and change the password with "Reset a password". Then delete `ADMIN_PASSWORD` from the settings.
 
 ## 3. Your own domain
@@ -39,8 +40,9 @@ If ALIAS is not offered, use an A record to `216.24.57.1`. If Render shows other
 Prices were checked on 31 December 2026. While Render sleeps, requests do not expire or move on, so use the paid server once mechanics depend on it. Photos and certificates are kept in the database; watch its size.
 
 ## Good to know
+- If a launch fails, the last lines of the Render log say why in plain words.
 - Run one copy of the app. Limits are kept in memory.
 - The database connection is encrypted and checked against Supabase's certificate in `certs/`. If Supabase changes it, download the new one from Database Settings and put its text in `DATABASE_CA`.
 - Every table has row level security with no rules, so Supabase's public API cannot read them. Do not add rules or turn it off.
 - Every push to `main` goes live once the GitHub tests pass. Table changes run by themselves at start, so take a backup first.
-- On the free Supabase plan, make backups yourself: `pg_dump "$DATABASE_URL" > mechswift.sql`.
+- On the free Supabase plan, make backups yourself: `pg_dump "<the address>" > mechswift.sql`. It asks for the password.
