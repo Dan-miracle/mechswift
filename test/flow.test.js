@@ -64,7 +64,7 @@ test('photos are private', async () => {
   await owner.call('jobs', { estimateId: e.id, range: 0, area: 'Yaba' }); await m2.call('files/' + id); await owner.call('photos', { data: 'data:image/svg+xml;base64,AAAA' }, 400);
 });
 test('the website, app and credits open, and every linked file exists', async () => {
-  for (const [p, t] of [['/', 'Know the price'], ['/app', '/app.js'], ['/mechanics', 'Join as a mechanic'], ['/credits', 'Photo credits']]) { const r = await fetch(base + p), h = await r.text(); assert.equal(r.status, 200); assert.ok(h.includes(t)); for (const [, f] of h.matchAll(/(?:src|href)="(\/[\w./-]+)(?:\?[^"]*)?"/g)) assert.equal((await fetch(base + f)).status, 200, f); }
+  for (const [p, t] of [['/', 'Know the price'], ['/app', '/app.js'], ['/mechanics', 'Join as a mechanic'], ['/credits', 'GeoNames'], ['/credits', '<h2>Photos']]) { const r = await fetch(base + p), h = await r.text(); assert.equal(r.status, 200); assert.ok(h.includes(t)); for (const [, f] of h.matchAll(/(?:src|href)="(\/[\w./-]+)(?:\?[^"]*)?"/g)) assert.equal((await fetch(base + f)).status, 200, f); }
 });
 test('every page can be light or dark, and colours come from the shared list', async () => {
   for (const p of ['/', '/app', '/mechanics', '/credits']) assert.match(await (await fetch(base + p)).text(), /<head>.*<script src="\/theme\.js"><\/script>.*stylesheet/s, p);
