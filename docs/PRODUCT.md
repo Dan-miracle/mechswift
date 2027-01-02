@@ -23,7 +23,7 @@ Mechanics pay a share of each finished job (decided 2 January 2027, in place of 
 ## How a repair works
 1. Choose a saved car and a problem, and answer a few questions. A photo is requested only when it helps.
 2. See likely causes, a price range and any safety warning.
-3. Send to mechanics nearby, or pick one. They have 3 minutes to accept, change the price or decline.
+3. Send to mechanics nearby, or pick one. They have 10 minutes to accept, change the price or decline.
 4. Choose an offer. The mechanic arrives and inspects the car.
 5. The mechanic sends a firm price. Approve it, refuse and pay the call-out, or ask another mechanic.
 6. Repair, payment and rating. The real fault and price are recorded.

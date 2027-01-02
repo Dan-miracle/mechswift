@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.12.1
+- Mechanics have 10 minutes to answer a request, up from 3, so an email alert can reach them in time.
+
 ## 0.12.0
 - Mechanics can get job alerts by email: new requests, being chosen, price approved or refused, cancelled jobs and being verified. They confirm the address with a code first. Off until Brevo is connected.
 
