@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.0
+- Mechanics pay a fee on each finished job, 10% of labour. They see it before sending a price, and the admin page lists what is owed. The monthly company charge is gone.
+- The car pictures on the home page slide by on their own, with a pause button.
+- The car list grows from 92 to 490 models across 59 makes. New models show a drawing until their photos are added.
+
 ## 0.10.1
 - "Join as a mechanic" opens a clear page when you are already signed in as a car owner or admin, not the garage. Admins and car owners can reach it from their own pages.
 

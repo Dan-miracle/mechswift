@@ -8,9 +8,9 @@ import { COUNTRIES, FUELS, GEARBOXES, STARTED, DRIVES, problem, publicConfig, AP
 import { findPlace, nearestPlace, searchPlaces } from './lib/places.js';
 import { hashPass, checkPass, normalPhone, startSession, cookie, currentUser, endSession } from './lib/auth.js';
 import { makeEstimate, aiOn } from './lib/estimate.js';
-import { member, orgState, createOrg, joinOrg, leaveOrg, setMember, newCode, carFor, checkPlan, adminOrgs, addMonths, repairs } from './lib/orgs.js';
+import { member, orgState, createOrg, joinOrg, leaveOrg, setMember, newCode, carFor, adminOrgs, repairs } from './lib/orgs.js';
 import { act, createJob, sweep, nearby, ownerJobs, mechInvites, mechJobs, adminJobs, canSeeFile, profile } from './lib/jobs.js';
-import { application, applications, saveProfile, saveSkills, addQualification, removeQualification, saveRefs, submit, review } from './lib/mechanics.js';
+import { application, applications, saveProfile, saveSkills, addQualification, removeQualification, saveRefs, submit, review, recordPayment } from './lib/mechanics.js';
 
 const PROD = process.env.NODE_ENV === 'production', PUB = path.join(import.meta.dirname, 'public');
 const PAGES = { '/': 'site.html', '/app': 'index.html', '/mechanics': 'mechanics.html', '/credits': 'credits.html' };
@@ -78,7 +78,7 @@ const R = {
   'POST /api/certificates': need('mechanic', ({ b, user }) => saveFile(user, b.data, 'certificate')),
   'POST /api/estimates': need('owner', async ({ b, user }) => {
     limit('est' + user.id, 60, 86400_000);
-    const p = problem(b.problem), car = await carFor(user.id, b.carId); if (!p) throw bad('Choose a problem.'); await checkPlan(car);
+    const p = problem(b.problem), car = await carFor(user.id, b.carId); if (!p) throw bad('Choose a problem.');
     const answers = Array.isArray(b.answers) ? b.answers : []; if (answers.length !== p.questions.length || !p.questions.every((q, i) => q[1].includes(answers[i]))) throw bad('Answer every question.');
     const details = p.describe ? text(b.details, 'Description', 600, 5) : String(b.details || '').trim().slice(0, 600), guess = String(b.guess || '').trim().slice(0, 200) || null, pick = (v, l) => { if (v && !l.includes(v)) throw bad('Choose one of the answers.'); return v || null; }, started = pick(b.started, STARTED), drives = pick(b.drives, DRIVES);
     const photo = b.photo ? await get("SELECT * FROM files WHERE id=? AND user_id=? AND kind='photo'", String(b.photo), user.id) : null;
@@ -90,7 +90,7 @@ const R = {
   'POST /api/nearby': need('owner', ({ b, user }) => { const p = place(b, user.country); return nearby(user.country, p.lat, p.lng, problem(b.problem)?.id); }),
   'POST /api/jobs': need('owner', async ({ b, user }) => {
     limit('job' + user.id, 40, 86400_000);
-    const e = await get('SELECT * FROM estimates WHERE id=? AND user_id=?', ref(b.estimateId), user.id); if (!e) throw bad('Start again from the problem list.'); await checkPlan(await carFor(user.id, e.car_id));
+    const e = await get('SELECT * FROM estimates WHERE id=? AND user_id=?', ref(b.estimateId), user.id); if (!e) throw bad('Start again from the problem list.'); await carFor(user.id, e.car_id);
     const ranges = JSON.parse(e.ranges), range = ranges[ranges.length === 1 ? 0 : Number(b.range)]; if (!range) throw bad('Choose a price range.');
     let whenAt = null; if (b.whenAt) { whenAt = int(b.whenAt, 'Date and time', Date.now() + 1800_000, Date.now() + 60 * 86400_000); }
     return { id: await createJob(user, e, { ...place(b, user.country), whenAt, range, mechanicId: b.mechanicId ? int(b.mechanicId, 'Mechanic', 1, 1e12) : null, fee: COUNTRIES[user.country].fee, fixed: !!problem(e.problem).fixed }) };
@@ -105,7 +105,7 @@ const R = {
   'POST /api/join/references': need('mechanic', async ({ b, user }) => { await saveRefs(user, b); return {}; }),
   'POST /api/join/submit': need('mechanic', async ({ user }) => { await submit(user.id); return {}; }),
   'POST /api/admin/review': need('admin', ({ b, user }) => review(user, b)),
-  'POST /api/admin/org': need('admin', ({ b }) => addMonths(ref(b.id), int(b.months, 'Months', 1, 24))),
+  'POST /api/admin/fee': need('admin', ({ b, user }) => recordPayment(user, b)),
   'POST /api/admin/password': need('admin', async ({ b, user }) => { const u = await get('SELECT * FROM users WHERE phone=?', normalPhone(b.phone, b.country)); if (!u) throw bad('No account has that number.', 404); const h = await hashPass(text(b.password, 'Password', 200, 8)); await tx(async () => { await run('UPDATE users SET pass=? WHERE id=?', h, u.id); await run('DELETE FROM sessions WHERE user_id=? AND user_id!=?', u.id, user.id); }); return {}; }),
 };
 function need(role, fn) { return c => { if (!c.user) throw bad('Sign in first.', 401); if (role !== 'any' && c.user.role !== role) throw bad('Not allowed.', 403); return fn(c); }; }
@@ -113,8 +113,8 @@ function need(role, fn) { return c => { if (!c.user) throw bad('Sign in first.',
 const csvCell = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replaceAll('"', '""')}"`; };
 const toCsv = L => '\ufeff' + L.map(r => r.map(csvCell).join(',')).join('\r\n');
 async function csv() {
-  const L = [['job', 'date', 'country', 'area', 'car', 'year', 'problem', 'owner_guess', 'first_suggestion', 'suggested_by', 'range_low', 'range_high', 'agreed', 'actual_fault', 'parts', 'labour', 'final', 'status', 'workshop', 'rating']];
-  for (const j of await adminJobs()) L.push([j.id, new Date(j.created).toISOString(), j.country, j.area, j.car.brand + ' ' + j.car.model, j.car.year, problem(j.problem)?.name, j.guess, j.causes[0]?.[0], j.source, j.low, j.high, j.agreed, j.fault, j.parts, j.labour, j.final, j.status, j.workshop, j.rating]);
+  const L = [['job', 'date', 'country', 'area', 'car', 'year', 'problem', 'owner_guess', 'first_suggestion', 'suggested_by', 'range_low', 'range_high', 'agreed', 'actual_fault', 'parts', 'labour', 'final', 'our_fee', 'status', 'workshop', 'rating']];
+  for (const j of await adminJobs()) L.push([j.id, new Date(j.created).toISOString(), j.country, j.area, j.car.brand + ' ' + j.car.model, j.car.year, problem(j.problem)?.name, j.guess, j.causes[0]?.[0], j.source, j.low, j.high, j.agreed, j.fault, j.parts, j.labour, j.final, j.commission, j.status, j.workshop, j.rating]);
   return toCsv(L);
 }
 async function body(req) {

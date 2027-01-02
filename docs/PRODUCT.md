@@ -8,11 +8,17 @@
 | Who | What they get | Pays |
 |---|---|---|
 | Car owner | Likely causes, offers, firm price, repair history | Free |
-| Mechanic | A tested skill level, and nearby jobs they can accept, re-price or decline | Free |
-| Company | Shared vehicles, manager approval, cost per vehicle | Monthly, per vehicle |
-| MechSwift admin | Checks mechanics, records company payments | |
+| Mechanic | A tested skill level, and nearby jobs they can accept, re-price or decline | A fee on each finished job |
+| Company | Shared vehicles, manager approval, cost per vehicle | Free |
+| MechSwift admin | Checks mechanics, records the fees mechanics pay | |
 
-Companies pay first; car owners and mechanics use MechSwift free (decided 30 December 2026). The price is still a placeholder.
+## How MechSwift earns
+Mechanics pay a share of each finished job (decided 2 January 2027, in place of a monthly charge for companies). Owners and companies pay nothing.
+
+- The rate is `JOB_FEE` in `lib/config.js`: 10% of labour. Parts are left out, because the mechanic only passes that cost on. Set `of` to `'bill'` to charge on the full price.
+- The mechanic sees the fee, and what they keep, before sending a price. Owners don't see it.
+- The fee is fixed on the job when it is marked done. Changing the rate later never changes old jobs.
+- Owners pay mechanics directly, so the fee is a debt. The admin page lists what each mechanic owes and records payments. Nothing is collected automatically yet.
 
 ## How a repair works
 1. Choose a saved car and a problem, and answer a few questions. A photo is requested only when it helps.
@@ -30,4 +36,5 @@ Mechanics are tested and given a level before they get requests. See [MECHANICS.
 - Requests that get an offer within 15 minutes (first target: 70%)
 - Offers that become finished jobs
 - How often the first suggested cause was right
-- Trials that become paying companies
+- Fees owed against fees paid
+- Labour as a share of each bill, to spot labour being called parts

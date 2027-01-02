@@ -21,7 +21,7 @@
 
 <section class="cars"><div class="in"><h2>What do you drive?</h2><p>Pick your car and we’ll have it ready when you sign up.</p>
 <label class="find"><span>Search for your car</span><input id="q" type="search" placeholder="Camry, CR-V, Hilux"></label></div>
-<div class="strip" id="strip" tabindex="0" aria-label="Car models"></div>
+<div class="strip" id="strip" tabindex="0" role="group" aria-label="Car models"></div><button id="slide" type="button" hidden>Pause the slideshow</button>
 <div class="in"><p class="small">Example photos. <a href="/credits">Photographers and licences</a></p></div></section>
 
 <section id="how" class="how"><div class="in"><h2>From warning light to fixed</h2>
@@ -41,19 +41,20 @@
 <section id="mechanics" class="mech"><div class="in"><h2>Good at fixing cars? Let the work come to you.</h2>
 <div class="cols"><div><h3>You choose the jobs</h3><p>See the car, the problem and the distance first. Accept, change the price or decline, with no penalty.</p></div>
 <div><h3>Fewer wasted trips</h3><p>The call-out fee is shown to the customer before they book, and it’s owed to you even if they refuse the repair.</p></div>
-<div><h3>Free to join</h3><p>Show us what you can do and earn a level that car owners trust. You don’t need a degree to reach the top one.</p></div></div>
+<div><h3>Free to join</h3><p>You pay us <span data-fee>10% of the labour price</span> on jobs you finish, and nothing when you have no work. Show us what you can do and earn a level that car owners trust. You don’t need a degree to reach the top one.</p></div></div>
 <a class="b" href="/mechanics">See how to join</a></div></section>
 
 <section id="companies" class="firm"><div class="in two"><div><h2>Run several vehicles? See what each one costs you.</h2>
 <ul><li>Drivers report a problem from their phone.</li><li>A manager approves every firm price before work starts.</li><li>Spending is added up for each vehicle.</li><li>Repair records download as a spreadsheet.</li></ul>
-<p class="cost" id="cost">Free to try. Car owners and mechanics use MechSwift free.</p><a class="b" href="/app">Start a company trial</a><p class="small">Create your account, then open “MechSwift for companies”.</p></div>
-<img class="phone day" src="/site/company.webp" width="780" height="1520" alt="A company account in MechSwift with vehicles, monthly price and repair spending"><img class="phone night" loading="lazy" src="/site/company-dark.webp" width="780" height="1520" alt="A company account in MechSwift with vehicles, monthly price and repair spending"></div></section>
+<p class="cost">Free for companies and their drivers.</p><a class="b" href="/app">Create a company account</a><p class="small">Create your account, then open “MechSwift for companies”.</p></div>
+<img class="phone day" src="/site/company.webp" width="780" height="1520" alt="A company account in MechSwift with vehicles and repair spending"><img class="phone night" loading="lazy" src="/site/company-dark.webp" width="780" height="1520" alt="A company account in MechSwift with vehicles and repair spending"></div></section>
 
 <section class="faq"><div class="in"><h2>Questions people ask</h2>
 <details><summary>Can the app tell me exactly what’s wrong?</summary><p>No, and we won’t pretend it can. You get likely causes from your answers. The mechanic confirms the fault when they inspect the car.</p></details>
 <details><summary>What does “verified” mean?</summary><p>We see the mechanic’s ID, visit the workshop, call two of their customers and give a practical test for each skill. Nobody gets requests before that. They can be suspended after complaints.</p></details>
 <details><summary>Where does MechSwift work?</summary><p>You can sign up from any country. Choose your town or share your location, and see early price estimates in your own currency in most countries. You can send a request wherever there’s a verified mechanic near you. If there isn’t one yet, the app tells you straight away.</p></details>
 <details><summary>How do I pay?</summary><p>You pay the mechanic directly, by cash or transfer, once the job is done. MechSwift doesn’t take payments for repairs.</p></details>
+<details><summary>How does MechSwift make money?</summary><p>Mechanics pay us <span data-fee>10% of the labour price</span> on each job they finish. Car owners and companies use MechSwift free.</p></details>
 <details><summary>Who sees my details?</summary><p>Mechanics who get your request see the car, the problem and your area. Your phone number, plate and exact location are shown only to the mechanic you choose.</p></details></div></section>
 </main>
 <footer><div class="in"><a class="logo" href="/"><img class="mark tall" src="/brand/logo-tagline-on-dark.svg" alt="MechSwift, verified car mechanics" width="265" height="64"></a><nav aria-label="Footer"><a href="/app">Open the app</a><a href="/mechanics">Join as a mechanic</a><a href="/credits">Photo credits</a></nav></div></footer>

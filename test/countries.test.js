@@ -11,7 +11,7 @@ test('every country is offered with a name, phone code and currency, in order', 
   const { countries } = await user()('config'), l = Object.values(countries); assert.ok(l.length >= 240);
   for (const c of l) assert.ok(c.name && /^\d{1,3}$/.test(c.dial) && c.symbol, JSON.stringify(c));
   const names = l.map(c => c.name); assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, 'en')));
-  assert.equal(COUNTRIES.NG.symbol, '₦'); assert.equal(COUNTRIES.NG.plan, 3000); assert.equal(COUNTRIES.GB.symbol, '£');
+  assert.equal(COUNTRIES.NG.symbol, '₦'); assert.equal(COUNTRIES.GB.symbol, '£');
 });
 test('one phone number is the same account however it is typed', () => {
   for (const [cc, want, ...ways] of [['NG', '+2348012345678', '08012345678', '8012345678', '2348012345678', '+234 801 234 5678', '00234 8012345678'],
@@ -24,9 +24,9 @@ test('every country has places to choose, and prices in its own money where we h
   const { PROBLEMS, money } = await import('../lib/config.js'), { places } = await import('../lib/places.js'), none = [];
   for (const [cc, c] of Object.entries(COUNTRIES)) {
     const l = places(cc); assert.ok(l.length, cc + ' has no places'); assert.ok(l.every(p => p.label && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180), cc);
-    if (!c.fee) { none.push(cc); assert.equal(c.plan, null); assert.equal(money(cc, [35000, 80]), 0); continue; }
+    if (!c.fee) { none.push(cc); assert.equal(money(cc, [35000, 80]), 0); continue; }
     for (const [name, lo, hi] of PROBLEMS.flatMap(p => p.causes)) { const a = money(cc, lo), b = money(cc, hi); assert.ok(Number.isSafeInteger(a) && Number.isSafeInteger(b) && a > 0 && a <= b, `${cc} ${name} ${a} ${b}`); }
-    assert.ok(Number.isSafeInteger(c.fee) && Number.isSafeInteger(c.plan), cc);
+    assert.ok(Number.isSafeInteger(c.fee), cc);
   }
   assert.ok(none.length < 15, none.join()); assert.equal(money('NG', [35000, 80]), 35000); assert.equal(money('US', [35000, 80]), 80); assert.ok(money('GB', [25000, 150]) > 90 && money('GB', [60000, 350]) < 300);
 });
@@ -52,6 +52,5 @@ test('without a price guide no price is shown, and the mechanic sets it', async 
   await owner('jobs', { estimateId: e.id, range: 1, area: 'Nowhere at all' }, 400); const { id } = await owner('jobs', { estimateId: e.id, range: 1, ...here });
   assert.equal((await mech('state')).invites[0].area.split(',')[0], 'Near Maracay'); await mech('act', { jobId: id, action: 'accept' }, 400); await mech('act', { jobId: id, action: 'counter', price: 120 });
   const j = (await owner('state')).jobs[0]; assert.equal(j.offers[0].price, 120); assert.equal(j.fee, 0);
-  await owner('org', { name: 'Maracay Vans' }); assert.equal((await owner('state')).org.monthly, null);
 });
 test.after(() => stop(server));
