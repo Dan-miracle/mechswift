@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.12.0
+- Mechanics can get job alerts by email: new requests, being chosen, price approved or refused, cancelled jobs and being verified. They confirm the address with a code first. Off until Brevo is connected.
+
 ## 0.11.0
 - Mechanics pay a fee on each finished job, 10% of labour. They see it before sending a price, and the admin page lists what is owed. The monthly company charge is gone.
 - The car pictures on the home page slide by on their own, with a pause button.

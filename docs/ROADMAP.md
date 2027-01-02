@@ -5,7 +5,7 @@
 - [ ] Supabase and Render accounts, then daily backups
 - [ ] A task and mark sheet for each skill test
 - [ ] Phone numbers checked by text message
-- [ ] Alerts to mechanics by SMS or WhatsApp when the page is closed
+- [ ] Alerts to mechanics by SMS or WhatsApp, which are faster than email
 - [ ] Privacy policy and terms
 - [ ] First launch area and about 20 verified mechanics
 
@@ -22,5 +22,6 @@
 - [ ] More countries, parts sales, live tracking
 
 ## Done
+- [x] Job alerts by email, once Brevo is connected
 - [x] Postgres, ready for Supabase and Render
 - [x] Mechanic applications, skill tests and levels

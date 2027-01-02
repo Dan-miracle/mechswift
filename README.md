@@ -34,12 +34,14 @@ Settings are environment variables:
 | `DATABASE_PASSWORD` | The database password. It replaces the one in the address. |
 | `APP_NAME` | The product name shown in the app and on the website. The default is MechSwift. Screenshots in `public/site/` still show the old name until retaken. The logo files `public/brand/logo-wide-*.svg` hold the name too. |
 | `ADMIN_PHONE`, `ADMIN_PASSWORD` | Creates the first admin when the app starts, if there is none. |
+| `BREVO_API_KEY`, `MAIL_FROM` | Turn on job alerts by email. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). |
+| `SITE_URL` | The address used in emails. On Render it defaults to the onrender.com address, so set it once you use your own domain. |
 | `ANTHROPIC_API_KEY` | Turns on AI suggestions. Without it the app uses fixed question rules. |
 | `AI_MODEL` | Optional. The default is `claude-opus-5-6`, which needs 30-day data retention at Anthropic. |
 | `CLIENT_IP_HEADER` | The header your host fills in with the visitor's address, so sign-in limits see the real visitor. On Render: `cf-connecting-ip`. |
 | `PORT` | The default is 3000. |
 
-With AI on, the car details, answers, description and photo are sent to Anthropic. Say so in your privacy policy.
+With AI on, the car details, answers, description and photo are sent to Anthropic. Say so in your privacy policy. With email alerts on, mechanics' email addresses and the car, problem, area and price of each request are sent to Brevo. Say that too.
 
 ## Documents
 

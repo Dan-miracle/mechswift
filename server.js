@@ -9,6 +9,7 @@ import { findPlace, nearestPlace, searchPlaces } from './lib/places.js';
 import { hashPass, checkPass, normalPhone, startSession, cookie, currentUser, endSession } from './lib/auth.js';
 import { makeEstimate, aiOn } from './lib/estimate.js';
 import { member, orgState, createOrg, joinOrg, leaveOrg, setMember, newCode, carFor, adminOrgs, repairs } from './lib/orgs.js';
+import { askEmail, confirmEmail, mailOn, stopEmail, tell } from './lib/mail.js';
 import { act, createJob, sweep, nearby, ownerJobs, mechInvites, mechJobs, adminJobs, canSeeFile, profile } from './lib/jobs.js';
 import { application, applications, saveProfile, saveSkills, addQualification, removeQualification, saveRefs, submit, review, recordPayment } from './lib/mechanics.js';
 
@@ -33,7 +34,7 @@ async function saveFile(user, data, kind) {
   const id = randomBytes(18).toString('base64url'); await run('INSERT INTO files VALUES(?,?,?,?,?,?)', id, user.id, kind, m[1], buf, Date.now()); return { id };
 }
 const R = {
-  'GET /api/config': () => ({ ...publicConfig(), ai: aiOn() }),
+  'GET /api/config': () => ({ ...publicConfig(), ai: aiOn(), mail: mailOn() }),
   'POST /api/register': async ({ b, req, res }) => {
     limit('reg' + ip(req), 20, 3600_000);
     if (!Object.hasOwn(COUNTRIES, b.country)) throw bad('Choose your country.');
@@ -53,7 +54,7 @@ const R = {
     if (!user) return { me: null };
     const me = { now: Date.now(), id: user.id, role: user.role, name: user.name, phone: user.phone, country: user.country };
     if (user.role === 'owner') { const [cars, jobs, org] = await Promise.all([all('SELECT id,brand,model,type,year,colour,plate,vin,fuel,gearbox,mileage,photo,org_id IS NOT NULL company FROM cars WHERE removed=0 AND ((org_id IS NULL AND user_id=?1) OR org_id=(SELECT org_id FROM members WHERE user_id=?1)) ORDER BY id', user.id), ownerJobs(user.id), orgState(user.id)]); return { me, cars, jobs, org }; }
-    if (user.role === 'mechanic') { const mech = await application(user.id), [invites, jobs] = await Promise.all([mech.status === 'verified' ? mechInvites(user.id) : [], mechJobs(user.id)]); return { me, mech, invites, jobs }; }
+    if (user.role === 'mechanic') { Object.assign(me, { email: user.email, emailNew: user.email_until > Date.now() ? user.email_new : null }); const mech = await application(user.id), [invites, jobs] = await Promise.all([mech.status === 'verified' ? mechInvites(user.id) : [], mechJobs(user.id)]); return { me, mech, invites, jobs }; }
     const [mechanics, jobs, owners, orgs] = await Promise.all([applications(), adminJobs(100), get("SELECT COUNT(*) n FROM users WHERE role='owner'"), adminOrgs()]); return { me, mechanics, jobs, owners: owners.n, orgs };
   },
   'POST /api/cars': need('owner', async ({ b, user }) => {
@@ -104,7 +105,10 @@ const R = {
   'POST /api/join/qualification/remove': need('mechanic', async ({ b, user }) => { await removeQualification(user.id, b.id); return {}; }),
   'POST /api/join/references': need('mechanic', async ({ b, user }) => { await saveRefs(user, b); return {}; }),
   'POST /api/join/submit': need('mechanic', async ({ user }) => { await submit(user.id); return {}; }),
-  'POST /api/admin/review': need('admin', ({ b, user }) => review(user, b)),
+  'POST /api/email': need('mechanic', ({ b, user }) => askEmail(user, b.email)),
+  'POST /api/email/confirm': need('mechanic', ({ b, user }) => confirmEmail(user, b.code)),
+  'POST /api/email/off': need('mechanic', ({ user }) => stopEmail(user)),
+  'POST /api/admin/review': need('admin', async ({ b, user }) => { const r = await review(user, b); if (b.decision === 'verify') tell(ref(b.id), 'You are verified', ['You can now get repair requests near your workshop. Switch on "Available now" in the app to start.']); if (b.decision === 'back') tell(ref(b.id), 'Please change your application', ['We need one change before we can verify you. The app shows what it is.']); return r; }),
   'POST /api/admin/fee': need('admin', ({ b, user }) => recordPayment(user, b)),
   'POST /api/admin/password': need('admin', async ({ b, user }) => { const u = await get('SELECT * FROM users WHERE phone=?', normalPhone(b.phone, b.country)); if (!u) throw bad('No account has that number.', 404); const h = await hashPass(text(b.password, 'Password', 200, 8)); await tx(async () => { await run('UPDATE users SET pass=? WHERE id=?', h, u.id); await run('DELETE FROM sessions WHERE user_id=? AND user_id!=?', u.id, user.id); }); return {}; }),
 };

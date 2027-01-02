@@ -31,6 +31,14 @@ If ALIAS is not offered, use an A record to `216.24.57.1`. If Render shows other
 
 4. Press **Verify** in Render. If it fails, wait a while and try again. Render adds HTTPS.
 
+## 4. Job alerts by email (Brevo)
+1. Create a free account at brevo.com. In **Settings > Senders, Domains, IPs**, add a sender and enter the code Brevo emails to that address. Best is an address on your own domain, with the domain authenticated there, because emails from a free address often go to spam.
+2. Create an API key under **Settings > SMTP & API > API keys**.
+3. In Render, open the service, then **Environment**. Add `BREVO_API_KEY` (the key) and `MAIL_FROM` (the sender address). Save and deploy.
+4. Sign in as a mechanic, open **My profile**, add an email address and type in the code. If no code comes, the Render log says why.
+
+If the log says the IP address is not recognised, open **Security > Authorized IPs** in Brevo. Render's address can change, so a fixed list of addresses will break alerts.
+
 ## Before real customers
 | | Free | Paid |
 |---|---|---|

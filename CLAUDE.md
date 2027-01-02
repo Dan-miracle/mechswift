@@ -20,6 +20,7 @@ Marketplace where car owners get offers from verified mechanics and approve a fi
 - Use only car photos listed with author, licence and source in `public/car-photos.json`.
 - The database is Postgres. Every table keeps row level security on, with no rules.
 - Certificates open only for their mechanic and admins. Never store ID numbers.
+- Emails go out only through `lib/mail.js`, only to an address confirmed with a code, and never hold an owner's name, phone number, plate or exact location.
 - The job fee comes only from `JOB_FEE` in `lib/config.js`, is saved on the job when it is done, and is never shown to owners.
 - Never show a price for a country missing from `lib/price-levels.js`. Mechanics there send their own. Always call starting prices early estimates, never quotes.
 - Money is a whole number in the country's main unit. Times are milliseconds in UTC.
